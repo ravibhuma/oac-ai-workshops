@@ -1,0 +1,2614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Data to Decisions: Self-Paced Hands-On Guide</title>
+  <style>
+    :root {
+      --oracle-red:#c74634;
+      --oac-green:#1a5c2e;
+      --oac-green-2:#2d8c50;
+      --ink:#1f2933;
+      --muted:#5c6670;
+      --line:#d9dde2;
+      --line-soft:#edf0f2;
+      --surface:#ffffff;
+      --surface-warm:#f6f5f2;
+      --blue:#0572ce;
+      --teal:#0a7b6f;
+      --gold:#b26a00;
+      --purple:#5b4b9a;
+      --shadow:0 10px 28px rgba(23,32,42,.08);
+      --radius:8px;
+      --max:1180px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      font-family:"Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:var(--surface-warm);
+      line-height:1.65;
+      font-size:15px;
+    }
+    a { color:var(--blue); }
+    a:hover { color:var(--teal); }
+    .progress-bar { position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--oracle-red),var(--teal)); z-index:20; }
+    .top-actions { position:fixed; right:18px; top:14px; display:flex; gap:8px; z-index:25; }
+    .icon-button { border:1px solid rgba(255,255,255,.4); background:rgba(20,35,28,.78); color:#fff; border-radius:8px; min-width:42px; height:38px; padding:0 12px; font-weight:700; cursor:pointer; box-shadow:0 3px 14px rgba(0,0,0,.18); }
+    .icon-button:hover { background:rgba(20,35,28,.95); }
+    .hero {
+      max-width:var(--max);
+      margin:18px auto 0;
+      min-height:350px;
+      border-radius:14px;
+      overflow:hidden;
+      color:#fff;
+      background-image:linear-gradient(90deg,rgba(20,65,38,.96),rgba(19,70,48,.88) 52%,rgba(20,65,38,.30)),url('From_Data_to_Decisions_Guide_files/screenshot-057.png');
+      background-size:cover;
+      background-position:center;
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:flex-end;
+    }
+    .hero-content { width:100%; padding:34px 40px 30px; max-width:840px; }
+    .hero-badge { display:inline-flex; border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.12); border-radius:999px; padding:6px 13px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+    .hero h1 { font-family:Georgia, "Times New Roman", serif; font-size:clamp(2.1rem,4vw,3.6rem); line-height:1.05; margin:14px 0 10px; letter-spacing:0; }
+    .hero p { max-width:760px; font-size:17px; color:rgba(255,255,255,.86); margin:0 0 18px; }
+    .hero-stats { display:flex; flex-wrap:wrap; gap:10px; }
+    .stat-card { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); border-radius:8px; padding:9px 14px; min-width:120px; }
+    .stat-num { display:block; color:#fff; font-size:22px; line-height:1; font-weight:800; }
+    .stat-label { display:block; color:rgba(255,255,255,.74); font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin-top:4px; }
+    .workflow-rail { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .workflow-rail a { color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.10); border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; }
+    .workflow-rail a:hover { background:rgba(255,255,255,.18); }
+    .page { max-width:var(--max); margin:0 auto; display:flex; gap:0; align-items:flex-start; }
+    .sidebar-nav { display:none; }
+    .main-content { flex:1; min-width:0; background:#fff; border:1px solid var(--line-soft); border-top:none; box-shadow:0 8px 24px rgba(23,32,42,.04); }
+    .layout { padding:26px 34px 40px; }
+    .section-band { padding:28px 0 8px; border-bottom:1px solid var(--line-soft); }
+    .section-band h2, .lab-section h2 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.55rem,2.6vw,2.15rem); line-height:1.2; margin:0; letter-spacing:0; }
+    .eyebrow { margin:0 0 5px; color:var(--teal); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+    .lead { max-width:880px; color:var(--muted); font-size:16px; }
+    .prep-checklist { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:18px 0 8px; }
+    .prep-item { border-left:4px solid var(--teal); padding:12px 14px; background:#f8fbfa; border-radius:0 8px 8px 0; }
+    .prep-item:nth-child(2) { border-left-color:var(--oracle-red); }
+    .prep-item:nth-child(3) { border-left-color:var(--purple); }
+    .prep-item span { display:block; color:var(--muted); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+    .prep-item strong { display:block; line-height:1.35; }
+    .customer-story { scroll-margin-top:16px; }
+    .story-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:20px 0; }
+    .story-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; border-top:4px solid var(--teal); }
+    .story-card:nth-child(2) { border-top-color:var(--oracle-red); }
+    .story-card:nth-child(3) { border-top-color:var(--gold); }
+    .story-card:nth-child(4) { border-top-color:var(--purple); }
+    .story-card span { display:block; color:var(--muted); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+    .story-card strong { display:block; font-size:21px; line-height:1.15; }
+    .story-card p { margin:8px 0 0; color:var(--muted); line-height:1.45; }
+    .talk-track { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+    .talk-track > div { background:#f8fbfa; border:1px solid #dcece4; border-radius:8px; padding:15px; }
+    .talk-track h3, .speaker-notes h3, .customer-prompts h3 { margin:0 0 7px; font-size:16px; line-height:1.3; }
+    .talk-track p, .speaker-notes p { margin:0; color:var(--muted); }
+    .speaker-notes { background:#173f2a; color:#fff; border-radius:8px; padding:18px; margin:16px 0; }
+    .speaker-notes p { color:rgba(255,255,255,.86); }
+    .customer-prompts { border:1px solid var(--line); border-radius:8px; padding:16px 18px; background:#fff; }
+    .customer-prompts ul { margin:8px 0 0 18px; padding:0; color:var(--muted); }
+    .customer-prompts li { margin:7px 0; }
+    .toc-grid, .asset-grid, .reference-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin:20px 0; }
+    .toc-card { display:flex; gap:14px; align-items:flex-start; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .toc-card:hover { transform:translateY(-2px); border-color:var(--teal); box-shadow:var(--shadow); }
+    .toc-num { width:34px; height:34px; border-radius:8px; flex:0 0 auto; display:grid; place-items:center; color:#fff; font-weight:800; background:linear-gradient(135deg,var(--oac-green),var(--teal)); }
+    .toc-card strong { display:block; line-height:1.3; }
+    .toc-card small { display:block; color:var(--muted); line-height:1.45; margin-top:5px; }
+    .meta-tile, .asset-card, .reference-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+    .meta-label, .asset-type { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:11px; font-weight:800; }
+    .meta-value { margin-top:4px; font-weight:700; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    table { border-collapse:collapse; width:100%; }
+    th { background:#1d5f37; color:#fff; text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.07em; padding:11px 13px; }
+    td { border-top:1px solid var(--line-soft); padding:11px 13px; vertical-align:top; }
+    tbody tr:nth-child(even) td { background:#f8fbf8; }
+    .asset-card h3, .reference-card h3 { margin:5px 0 8px; font-size:17px; line-height:1.3; }
+    .asset-card ul, .reference-card ul { margin:9px 0 0 18px; padding:0; }
+    .asset-card li { margin:6px 0; color:var(--muted); line-height:1.45; }
+    .build-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:18px; }
+    .build-card { border-left:4px solid var(--oracle-red); background:#fff; border-radius:8px; padding:16px; border-top:1px solid var(--line-soft); border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+    .build-card:nth-child(2) { border-left-color:var(--teal); }
+    .build-card:nth-child(3) { border-left-color:var(--purple); }
+    .build-card h3 { margin:0 0 6px; font-size:17px; }
+    .build-card p { margin:0; color:var(--muted); }
+    .lab-section { padding:38px 0 24px; border-top:1px solid var(--line-soft); scroll-margin-top:12px; }
+    .section-header { display:flex; gap:14px; align-items:center; margin-bottom:12px; }
+    .section-number { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:#e7f3eb; color:#175c32; font-size:23px; font-weight:900; flex:0 0 auto; }
+    .section-intro { max-width:880px; color:var(--muted); font-size:16px; }
+    .section-intro p { margin:0 0 10px; }
+    .section-outcome { display:grid; grid-template-columns:1.2fr 1.2fr .6fr; gap:12px; margin:16px 0 18px; border:1px solid var(--line-soft); border-radius:8px; background:#fbfcfd; padding:12px; }
+    .section-outcome div { border-left:3px solid var(--teal); padding-left:10px; }
+    .section-outcome div:nth-child(2) { border-left-color:var(--oracle-red); }
+    .section-outcome div:nth-child(3) { border-left-color:var(--purple); }
+    .section-outcome span { display:block; color:var(--muted); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+    .section-outcome strong { display:block; font-size:13px; line-height:1.4; }
+    .lab-toc { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:18px 0; }
+    .lab-toc span { font-size:11px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.1em; margin-right:4px; }
+    .lab-toc a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:13px; background:#fff; }
+    .lab-card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:22px 24px; margin:18px 0; box-shadow:0 2px 8px rgba(23,32,42,.04); scroll-margin-top:16px; }
+    .lab-card-header { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; border-bottom:1px solid var(--line-soft); padding-bottom:13px; margin-bottom:15px; }
+    .step-label { display:inline-block; color:var(--teal); font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+    .lab-card h3 { margin:0; font-size:20px; line-height:1.25; }
+    .lab-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .secondary-button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:7px; min-height:34px; padding:0 11px; font-size:12px; font-weight:800; cursor:pointer; }
+    .secondary-button:hover { border-color:var(--teal); color:var(--teal); }
+    .complete-toggle { display:flex; gap:7px; align-items:center; color:var(--muted); font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer; }
+    .complete-toggle input { width:18px; height:18px; accent-color:var(--oac-green); }
+    .lab-brief { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px; padding:0 0 14px; border-bottom:1px solid var(--line-soft); }
+    .brief-item { border-left:3px solid var(--teal); padding-left:10px; }
+    .brief-item:nth-child(2) { border-left-color:var(--oracle-red); }
+    .brief-item:nth-child(3) { border-left-color:var(--purple); }
+    .brief-item span { display:block; color:var(--muted); font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+    .brief-item p { margin:0; font-size:13px; line-height:1.45; }
+    .step-list { counter-reset:step; list-style:none; margin:16px 0 0; padding:0; }
+    .step-list > li { counter-increment:step; position:relative; margin:0 0 20px; padding:0 0 0 48px; min-height:34px; }
+    .step-list > li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#e7f3eb; color:#175c32; font-weight:900; }
+    .step-list p, .lab-card p { margin:0 0 10px; }
+    .inline-prompt { display:inline; background:#eef6ff; color:#0f4f8f; border:1px solid #cfe4f8; border-radius:5px; padding:1px 5px; font-weight:700; }
+    code { background:#f2f4f7; border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-family:"Cascadia Code",Consolas,monospace; font-size:.92em; }
+    .note-box, .tip-box { border-left:4px solid var(--gold); background:#fff8e8; border-radius:0 8px 8px 0; padding:12px 15px; margin:14px 0; color:#4a3a16; }
+    .tip-box { border-left-color:var(--blue); background:#eef6ff; color:#1c3f62; }
+    .screenshot { margin:12px 0 18px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 4px 14px rgba(23,32,42,.06); width:min(100%,920px); }
+    .screenshot a { display:block; background:#eef1f3; }
+    .screenshot img { display:block; width:100%; height:auto; object-fit:contain; }
+    .screenshot figcaption { background:#f3f7f3; color:#4b5563; font-size:12px; font-weight:700; padding:8px 12px; }
+    .screenshot figcaption span { color:var(--teal); text-transform:uppercase; letter-spacing:.08em; font-size:10px; margin-right:8px; }
+    body.hide-visuals .screenshot { display:none; }
+    .lab-pager { display:flex; justify-content:space-between; gap:12px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft); }
+    .pager-link { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:7px; text-decoration:none; color:var(--ink); font-weight:800; font-size:13px; }
+    .pager-link.primary { margin-left:auto; background:#175c32; border-color:#175c32; color:#fff; }
+    .pager-link:hover { border-color:var(--teal); color:var(--teal); }
+    .pager-link.primary:hover { color:#fff; background:#0a7b6f; border-color:#0a7b6f; }
+    .reference-card p { margin:0; color:var(--muted); }
+    .back-to-top { position:fixed; right:18px; bottom:18px; width:44px; height:44px; border:0; border-radius:50%; background:var(--oac-green); color:#fff; font-size:20px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s; box-shadow:var(--shadow); }
+    .back-to-top.visible { opacity:1; pointer-events:auto; }
+    body.dark { background:#0f172a; color:#d7dee8; }
+    body.dark .main-content, body.dark .lab-card, body.dark .toc-card, body.dark .meta-tile, body.dark .asset-card, body.dark .reference-card, body.dark .build-card, body.dark .table-wrap, body.dark .secondary-button, body.dark .story-card, body.dark .customer-prompts { background:#162033; border-color:#2d3c52; color:#d7dee8; }
+    body.dark .section-intro, body.dark .lead, body.dark .asset-card li, body.dark .reference-card p, body.dark .build-card p, body.dark .toc-card small, body.dark .story-card p, body.dark .talk-track p, body.dark .customer-prompts ul { color:#aeb9c8; }
+    body.dark .prep-item, body.dark .section-outcome, body.dark .talk-track > div { background:#111a2b; border-color:#2d3c52; }
+    body.dark .inline-prompt { background:#0f2c48; color:#b9ddff; border-color:#284d70; }
+    body.dark code { background:#111a2b; border-color:#2d3c52; color:#d7dee8; }
+    body.dark td { border-color:#26344a; }
+    body.dark tbody tr:nth-child(even) td { background:#111a2b; }
+    body.dark .screenshot figcaption { background:#111a2b; color:#c3ccda; }
+    @media (min-width:1100px) {
+      .sidebar-nav { display:block; position:sticky; top:16px; width:286px; max-height:calc(100vh - 32px); overflow:auto; background:#fff; border:1px solid var(--line-soft); border-top:none; padding:14px 0; }
+      .sidebar-search { padding:0 14px 12px; }
+      .sidebar-search input { width:100%; height:36px; border:1px solid var(--line); border-radius:8px; padding:0 10px; }
+      .search-status { min-height:16px; padding:4px 2px 0; color:var(--muted); font-size:11px; font-weight:800; }
+      .sidebar-progress { display:flex; justify-content:space-between; gap:8px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); padding:10px 14px; color:var(--muted); font-size:12px; font-weight:800; }
+      .sidebar-shortcuts { display:grid; grid-template-columns:1fr; gap:6px; padding:12px 14px; border-bottom:1px solid var(--line-soft); }
+      .sidebar-shortcuts a { display:block; text-align:center; border:1px solid var(--line); border-radius:7px; padding:7px 8px; text-decoration:none; color:var(--ink); font-size:12px; font-weight:900; }
+      .sidebar-shortcuts a:hover { border-color:var(--teal); color:var(--teal); background:#f0f7f4; }
+      .sidebar-nav nav > a, .sidebar-nav .section-link { display:block; padding:8px 14px 8px 18px; text-decoration:none; color:var(--ink); border-left:3px solid transparent; font-weight:800; line-height:1.35; }
+      .sidebar-nav .lab-link { display:block; padding:5px 14px 5px 28px; text-decoration:none; color:var(--muted); border-left:3px solid transparent; font-size:12.5px; line-height:1.35; }
+      .sidebar-nav .lab-link.complete { color:#175c32; font-weight:900; }
+      .sidebar-nav .lab-link.complete::after { content:'Done'; float:right; color:var(--teal); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+      .sidebar-nav a:hover, .sidebar-nav a.active { color:var(--teal); background:#f0f7f4; border-left-color:var(--teal); }
+      .sidebar-nav ul { margin:0; padding:0; list-style:none; }
+      body.dark .sidebar-nav { background:#162033; border-color:#2d3c52; }
+      body.dark .sidebar-nav nav > a, body.dark .sidebar-nav .section-link { color:#d7dee8; }
+      body.dark .sidebar-nav .lab-link { color:#aeb9c8; }
+      body.dark .sidebar-nav a:hover, body.dark .sidebar-nav a.active { background:#111a2b; color:#7dd3c7; }
+    }
+    @media (max-width:760px) {
+      .hero { margin:0; border-radius:0; min-height:390px; }
+      .hero-content { padding:72px 22px 24px; }
+      .layout { padding:20px 18px 32px; }
+      .lab-card { padding:18px; }
+      .lab-card-header { flex-direction:column; }
+      .section-outcome, .lab-brief, .talk-track { grid-template-columns:1fr; }
+      .step-list > li { padding-left:42px; }
+      .top-actions { left:14px; right:14px; justify-content:flex-end; flex-wrap:wrap; }
+    }
+    @media print {
+      body { background:#fff; font-size:12px; }
+      .top-actions, .progress-bar, .sidebar-nav, .back-to-top, .complete-toggle { display:none !important; }
+      .hero { margin:0; border-radius:0; min-height:auto; color:#111; background:#fff; box-shadow:none; border-bottom:2px solid #1a5c2e; }
+      .hero-content { padding:20px 0; }
+      .hero-badge, .stat-card { color:#111; border-color:#bbb; background:#fff; }
+      .stat-num, .stat-label, .hero p { color:#111; }
+      .page { display:block; }
+      .main-content { border:0; box-shadow:none; }
+      .layout { padding:0; }
+      .lab-section { break-before:page; }
+      .lab-card, .screenshot, .asset-card, .reference-card { break-inside:avoid; box-shadow:none; }
+      a { color:#111; text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="top-actions">
+    <button class="icon-button" id="visualToggle" title="Hide or show visual references">Hide Visuals</button>
+    <button class="icon-button" id="themeToggle" title="Toggle dark mode">Theme</button>
+    <button class="icon-button" onclick="window.print()" title="Print or save as PDF">Print</button>
+  </div>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Oracle Analytics Cloud Self-Paced Guide</div>
+      <h1>From Data to Decisions</h1>
+      <p>Hands-on OAC workshop for building actionable workbooks from customer insurance data: prepare datasets, use AI Assistant, create calculations, design dashboards, and blend premium-change data.</p>
+        <div class="hero-stats">
+          <div class="stat-card"><span class="stat-num">8</span><span class="stat-label">Sections</span></div>
+          <div class="stat-card"><span class="stat-num">16</span><span class="stat-label">Hands-on Labs</span></div>
+          <div class="stat-card"><span class="stat-num">501</span><span class="stat-label">Customers</span></div>
+          <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">Dashboards</span></div>
+        </div>
+      <div class="workflow-rail" aria-label="Workshop flow">
+        <a href="#section-1">Prepare Data</a>
+        <a href="#section-1-lab-5">Explore With AI</a>
+        <a href="#section-3">Build Dashboards</a>
+        <a href="#section-6">Blend Risk Data</a>
+      </div>
+    </div>
+  </header>
+  <div class="page">
+    
+      <aside class="sidebar-nav" id="sidebarNav" aria-label="Guide navigation">
+        <div class="sidebar-search">
+          <input id="navSearch" type="search" placeholder="Search guide" autocomplete="off">
+          <div class="search-status" id="searchStatus"></div>
+        </div>
+        <div class="sidebar-progress"><span>Lab Progress</span><span id="progressCount">0/0</span></div>
+        <div class="sidebar-shortcuts">
+          <a href="#customer-story">Customer Story</a>
+          <a href="#section-1-lab-1">Start Labs</a>
+          <a href="#setup">Files</a>
+          <a href="#section-7">Best Practices</a>
+        </div>
+        <nav>
+          <a href="#overview" class="section-link">Overview</a>
+          <a href="#customer-story" class="section-link">Customer Story</a>
+          <a href="#agenda" class="section-link">Agenda</a>
+          <a href="#setup" class="section-link">Setup Assets</a>
+          <ul>
+            <li class="nav-group">
+              <a href="#section-1" class="section-link">Section 1: Upload and Explore Customer Data</a>
+              <div class="nav-group-items open"><a href="#section-1-lab-1" class="lab-link" data-lab-nav="1-1">Lab 1: Upload dataset</a><a href="#section-1-lab-2" class="lab-link" data-lab-nav="1-2">Lab 2: Enable AI Features for Dataset</a><a href="#section-1-lab-3" class="lab-link" data-lab-nav="1-3">Lab 3: Explore customer data with Auto-Insights</a><a href="#section-1-lab-4" class="lab-link" data-lab-nav="1-4">Lab 4: Use Explain to understand columns of interest</a><a href="#section-1-lab-5" class="lab-link" data-lab-nav="1-5">Lab 5: Use AI Assistant to explore your data with natural language.</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-2" class="section-link">Section 2: Create calculations</a>
+              <div class="nav-group-items open"><a href="#section-2-lab-1" class="lab-link" data-lab-nav="2-1">Lab 1: Create supporting calculations</a><a href="#section-2-lab-2" class="lab-link" data-lab-nav="2-2">Lab 2: Create industry-specific calculations (loss ratio, churn rate and lifetime value)</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-3" class="section-link">Section 3: Draft &quot;Overview&quot; Canvas</a>
+              <div class="nav-group-items open"><a href="#section-3-lab-1" class="lab-link" data-lab-nav="3-1">Lab 1: Create Visualizations</a><a href="#section-3-lab-2" class="lab-link" data-lab-nav="3-2">Lab 2: Add Alerting Mechanisms to Canvas</a><a href="#section-3-lab-3" class="lab-link" data-lab-nav="3-3">Lab 3: Organize and style Canvas</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-4" class="section-link">Section 4: Draft &quot;Loss Ratio&quot; Canvas</a>
+              <div class="nav-group-items open"><a href="#section-4-lab-1" class="lab-link" data-lab-nav="4-1">Lab 1: Create Visualizations</a><a href="#section-4-lab-2" class="lab-link" data-lab-nav="4-2">Lab 2: Organize and style Canvas</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-5" class="section-link">Section 5: Draft &quot;LTV&quot; Canvas</a>
+              <div class="nav-group-items open"><a href="#section-5-lab-1" class="lab-link" data-lab-nav="5-1">Lab 1: Create Visualizations</a><a href="#section-5-lab-2" class="lab-link" data-lab-nav="5-2">Lab 2: Organize and style Canvas</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-6" class="section-link">Section 6: Bring in premium increase dataset</a>
+              <div class="nav-group-items open"><a href="#section-6-lab-1" class="lab-link" data-lab-nav="6-1">Lab 1: Upload Premium Increase file</a><a href="#section-6-lab-2" class="lab-link" data-lab-nav="6-2">Lab 2: Use Premium Increase file to Identify High-Value Customers at risk of churn</a></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-7" class="section-link">Section 7: Recap Canvases and data visualization best practices employed in them</a>
+              <div class="nav-group-items open"></div>
+            </li>
+            
+            <li class="nav-group">
+              <a href="#section-8" class="section-link">Section 8: Summary, Q&amp;A, Call to action</a>
+              <div class="nav-group-items open"></div>
+            </li>
+            </ul>
+        </nav>
+      </aside>
+    
+    <main class="main-content">
+      <div class="layout">
+        <section class="section-band" id="overview">
+          <p class="eyebrow">Workshop Path</p>
+          <h2>Build a workbook for an insurance churn scenario</h2>
+          <p class="lead">Use OAC data preparation, Auto-Insights, Explain, AI Assistant, calculations, dashboard design, conditional formatting, and data blending to move from raw customer data to decision-ready dashboards.</p>
+          <div class="prep-checklist">
+            <div class="prep-item"><span>Start With</span><strong>OAC access and the two Excel workbooks in this folder.</strong></div>
+            <div class="prep-item"><span>Build Toward</span><strong>Business Overview, Loss Ratio, and Customer LTV dashboards.</strong></div>
+            <div class="prep-item"><span>Decision Lens</span><strong>Find retention opportunities among customers affected by premium changes.</strong></div>
+          </div>
+          <div class="toc-grid">
+      <a class="toc-card" href="#section-1">
+        <span class="toc-num">1</span>
+        <span>
+          <strong>Upload and Explore Customer Data</strong>
+          <small>Create the Customer Insurance dataset and use OAC&#x27;s built-in AI exploration features.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-2">
+        <span class="toc-num">2</span>
+        <span>
+          <strong>Create calculations</strong>
+          <small>Create the measures that make the insurance churn story measurable.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-3">
+        <span class="toc-num">3</span>
+        <span>
+          <strong>Draft &quot;Overview&quot; Canvas</strong>
+          <small>Build the Business Overview canvas and add decision-support alerts.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-4">
+        <span class="toc-num">4</span>
+        <span>
+          <strong>Draft &quot;Loss Ratio&quot; Canvas</strong>
+          <small>Turn the overview into a focused Loss Ratio canvas.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-5">
+        <span class="toc-num">5</span>
+        <span>
+          <strong>Draft &quot;LTV&quot; Canvas</strong>
+          <small>Create the Customer LTV canvas for retention and prioritization.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-6">
+        <span class="toc-num">6</span>
+        <span>
+          <strong>Bring in premium increase dataset</strong>
+          <small>Blend the premium-increase file into the workbook.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-7">
+        <span class="toc-num">7</span>
+        <span>
+          <strong>Recap Canvases and data visualization best practices employed in them</strong>
+          <small>Review dashboard best practices and how they were applied.</small>
+        </span>
+      </a>
+    
+
+      <a class="toc-card" href="#section-8">
+        <span class="toc-num">8</span>
+        <span>
+          <strong>Summary, Q&amp;A, Call to action</strong>
+          <small>Close the workshop with Q&amp;A and company-specific challenges.</small>
+        </span>
+      </a>
+    </div>
+          <div class="build-strip">
+            <article class="build-card"><h3>Business Overview</h3><p>Monitor claims, policy counts, churn trends, and state-level risk signals.</p></article>
+            <article class="build-card"><h3>Loss Ratio</h3><p>Find customer segments where claims paid are high relative to premiums collected.</p></article>
+            <article class="build-card"><h3>Customer LTV</h3><p>Prioritize high-value customers who are at risk after premium changes.</p></article>
+          </div>
+        </section>
+
+        
+      <section class="section-band customer-story" id="customer-story">
+        <p class="eyebrow">Customer Conversation</p>
+        <h2>What this workshop helps customers achieve</h2>
+        <p class="lead">This workshop is about turning a familiar business problem - customer retention in auto insurance - into an end-to-end analytics workflow. Participants start with raw operational data, use OAC's AI-assisted exploration to understand the business, build the calculations that matter, and finish with dashboards that support retention decisions.</p>
+        <div class="story-grid">
+          <article class="story-card">
+            <span>Dataset Signal</span>
+            <strong>501 customers</strong>
+            <p>Policy, premium, claim, driver, and vehicle tables create a realistic workbook-building scenario.</p>
+          </article>
+          <article class="story-card">
+            <span>Business Tension</span>
+            <strong>224 customers at risk/churned</strong>
+            <p>44.7% of the policy base is not simply active, which gives the workshop a clear retention problem to solve.</p>
+          </article>
+          <article class="story-card">
+            <span>Financial Lens</span>
+            <strong>60.6% loss ratio</strong>
+            <p>$780K paid on claims against $1.3M in premiums makes profitability easy to discuss.</p>
+          </article>
+          <article class="story-card">
+            <span>Blend Scenario</span>
+            <strong>494 premium customers</strong>
+            <p>The second workbook adds a renewal/premium-change lens so customers can target outreach instead of reviewing every policy the same way.</p>
+          </article>
+        </div>
+        <div class="talk-track">
+          <div>
+            <h3>Open with the business story</h3>
+            <p>We are acting as an insurance analytics team. The goal is to understand claims, premium renewals, churn, and customer lifetime value so the business can decide where to focus retention effort.</p>
+          </div>
+          <div>
+            <h3>Show why OAC matters</h3>
+            <p>OAC helps users move from file upload to data model, AI exploration, natural-language analysis, governed calculations, visual design, and blended follow-up analysis in one workflow.</p>
+          </div>
+          <div>
+            <h3>Make the outcome concrete</h3>
+            <p>By the end, each participant has built three decision-ready canvases: Business Overview, Loss Ratio, and Customer LTV, then used premium/renewal data to identify customers worth prioritizing.</p>
+          </div>
+        </div>
+        <div class="speaker-notes">
+          <h3>Customer-facing pitch</h3>
+          <p>"In one day, you will take raw insurance data and turn it into a complete OAC workbook. You will use AI Assistant and Auto-Insights to accelerate discovery, build calculations like churn rate, loss ratio, and customer LTV, and finish with dashboards that help identify high-value customers who may need retention outreach. The point is not just to build charts - it is to learn a repeatable path from data to decisions."</p>
+        </div>
+        <div class="customer-prompts">
+          <h3>What to speak to customers about</h3>
+          <ul>
+            <li>Most teams already have policy, renewal, claim, driver, and vehicle data, but the data often lives in separate files or systems. This lab shows how quickly those sources can become one governed analysis path.</li>
+            <li>The business question is concrete: which customers are valuable, which are showing renewal risk, and where are claims affecting profitability?</li>
+            <li>AI Assistant, Auto-Insights, and Explain are used as accelerators for analysts, not as a replacement for business judgment. The user still validates calculations, applies dashboard design, and shapes the final decision story.</li>
+            <li>The same pattern can be reused for banking attrition, service renewals, field support risk, subscription churn, or any customer-retention workflow.</li>
+          </ul>
+        </div>
+      </section>
+    
+
+        <section class="section-band" id="agenda">
+          <p class="eyebrow">Agenda Source</p>
+          <h2>From Data to Decisions: A One-Day OAC Workshop</h2>
+          <p class="lead">Join us for a hands-on, one-day workshop where you&#x27;ll learn how to build actionable Workbooks using Oracle Analytics Cloud (OAC). This session will guide you through the entire Workbook creation process, from data exploration to final Canvas design. You will leverage OAC&#x27;s powerful AI-driven features to streamline your workflow and apply best practices for creating effective, user-friendly Workbooks. By the end of the workshop, you&#x27;ll have a solid foundation in OAC, an understanding of how to use its AI tools to accelerate development, and insight into how to design impactful Workbooks.</p>
+          
+      <div class="table-wrap">
+        <table class="agenda-table">
+          <thead><tr><th>Time</th><th>Section</th><th>Topics</th></tr></thead>
+          <tbody><tr><td>8:30 - 9:00 am</td><td></td><td>Registration and Breakfast</td></tr>
+<tr><td>9:00 - 9:15 am</td><td>Open</td><td>Introduction/What is OAC and Data to Decisions?</td></tr>
+<tr><td>9:15 - 9:45 am</td><td>1</td><td>Explore Data and Create Initial Visualizations</td></tr>
+<tr><td>9:45 - 10:30 am</td><td>2</td><td>Create Calculations and Break</td></tr>
+<tr><td>10:30 - 11:00 am</td><td>3</td><td>Build &quot;Overview&quot; Dashboard</td></tr>
+<tr><td>11:00 - 11:30 am</td><td>4</td><td>Build &quot;Loss Ratio&quot; Dashboard</td></tr>
+<tr><td>11:30 - 12 :30 pm</td><td>Break</td><td>Lunch</td></tr>
+<tr><td>12:30 - 1:00 pm</td><td>5</td><td>Build &quot;LTV&quot; Dashboard/Perform Analysis Across Dashboards</td></tr>
+<tr><td>1:00 - 1:20 pm</td><td>6</td><td>Upload Customers Dataset and Blend with Current Data</td></tr>
+<tr><td>1:20 - 1:50 pm</td><td>7</td><td>Recap Data Visualization Best Practices</td></tr>
+<tr><td>1:50 - 2:05 pm</td><td>8</td><td>Workshop Summary and Q&amp;A</td></tr>
+<tr><td>2:05 - 5:00 pm</td><td>9</td><td>Ask Us Anything - Bring Your Data &amp; Discuss Your Challenges</td></tr></tbody>
+        </table>
+      </div>
+    
+        </section>
+
+        <section class="section-band" id="setup">
+          <p class="eyebrow">Source Files</p>
+          <h2>Workshop setup assets</h2>
+          <p class="lead">The guide references the Excel workbooks supplied in this folder. The first workbook contains the core policy, premium, claim, driver, and vehicle tables; the second workbook is used for the premium-focused blended-data portion.</p>
+          <div class="asset-grid">
+            <article class="asset-card">
+              <div class="asset-type">Workbook</div>
+              <h3><a href="Car%20Insurance%20-%20Only%20Required%20Data.xlsx">Car Insurance - Only Required Data.xlsx</a></h3>
+              <ul><li><strong>Policies</strong> - 501 records; Customer ID, Location, Household Type, Cars Insured</li><li><strong>Customer Premiums</strong> - 3,363 records; Customer ID, Premium Renewal Month, Premium Amount, End of Policy Renewal</li><li><strong>Insurance Claims</strong> - 428 records; Claim ID, Customer ID, Family Member Driver ID, Date of Incident</li><li><strong>Drivers</strong> - 685 records; Customer ID, Driver ID, Driver Name, Birthdate</li><li><strong>Cars Insured</strong> - 791 records; Customer ID, Car ID, Driver Assigned, Vehicle class</li></ul>
+            </article>
+            
+
+            <article class="asset-card">
+              <div class="asset-type">Workbook</div>
+              <h3><a href="Car%20Insurance%20-%20Premiums.xlsx">Car Insurance - Premiums.xlsx</a></h3>
+              <ul><li><strong>sheet1</strong> - 3,208 records; CustomerID, Premium Renewal Month, Premium Amount, End of Policy Renewal</li></ul>
+            </article>
+            </div>
+        </section>
+
+        
+            <section class="lab-section" id="section-1">
+              <div class="section-header">
+                <span class="section-number">1</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Upload and Explore Customer Data</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>To begin, you must upload the Customer Insurance dataset and prepare it for analysis. Oracle Analytics Cloud has intuitive data preparation capabilities that make this a streamlined process.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Create the Customer Insurance dataset and use OAC&#x27;s built-in AI exploration features.</strong></div>
+                <div><span>End State</span><strong>A workbook with Auto-Insights, Explain, and AI Assistant canvases ready for analysis.</strong></div>
+                <div><span>Scope</span><strong>5 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-1-lab-1">Lab 1</a><a href="#section-1-lab-2">Lab 2</a><a href="#section-1-lab-3">Lab 3</a><a href="#section-1-lab-4">Lab 4</a><a href="#section-1-lab-5">Lab 5</a></div>
+              
+      <article class="lab-card" id="section-1-lab-1" data-section="1" data-search="Upload and Explore Customer Data Upload dataset From the OAC homepage, select Create then Dataset Select the option to browse for a file. Find the Car Insurance.xlsx dataset in your files. A preview of the dataset will appear. Ensure that All Sheets is selected, this will create a multi-table dataset using all the sheets of the excel document. Select OK. You are now brought to the join diagram where you can define the joins between the different tables in the dataset. These joins may have been made automatically. If not, make sure that all Customer ID columns are set as attributes. Do this by selecting the box for the Customer Premiums table. Find the Customer ID column. Select the &quot;#&quot; icon next to it and choose Attribute from the drop down. Do the same for the Customer ID column in each table in the dataset. If you notice any other ID columns such as Driver ID that have the &quot;#&quot; icon, change them to attributes as well. Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Premiums table. Under Join To select the Policies table. A line will appear connecting the two tables. Repeat this to join the and Insurance Claims and Drivers Tables to Customer Premiums. Select the icon at the middle of each connection to inspect it. Ensure that the tables are joined on the Customer ID column as expected. For the connection between Customer Premiums and Insurance Claims, change the join type to Left For the connection between Customer Premiums and Insurance Claims, add the following join conditions Right-click on the Policies table and select Always Include in Query. Do the same for the Customer Premiums table, this time also selecting Preserve Grain. You have now created a self-service data model based on your data file. Select the Save icon in the top right corner. Give the dataset the name Customer Insurance and select OK. Select the Create Workbook button to open a new workbook with your dataset. You may be unable to join tables if the data types for each Customer ID is not set to Number. If this is the case, select the table name at the bottom of the screen, select the column, then update its data type. This is independent from its attribute/measure distinction and has to be changed from this interface.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 1 / Lab 1</span>
+            <h3>Upload dataset</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-1-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-1-1">
+              <input id="done-1-1" type="checkbox" data-lab-id="1-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Create the Customer Insurance dataset from the Excel workbook.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>A saved multi-table dataset and a new workbook.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Confirm Customer ID joins and set ID columns as attributes before saving.</p></div>
+        </div>
+        
+        
+        <div class="note-box"><strong>Note:</strong> You may be unable to join tables if the data types for each Customer ID is not set to Number. If this is the case, select the table name at the bottom of the screen, select the column, then update its data type. This is independent from its attribute/measure distinction and has to be changed from this interface.</div>
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>From the OAC homepage, select Create then Dataset</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-001.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-001.png" width="874" height="712" loading="lazy" alt="From the OAC homepage, select Create then Dataset">
+        </a>
+        <figcaption><span>Visual reference</span>From the OAC homepage, select Create then Dataset</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the option to browse for a file. Find the Car Insurance.xlsx dataset in your files. A preview of the dataset will appear. Ensure that All Sheets is selected, this will create a multi-table dataset using all the sheets of the excel document. Select OK.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-002.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-002.png" width="1780" height="1520" loading="lazy" alt="Select the option to browse for a file. Find the Car Insurance.xlsx dataset in your files. A preview of the dataset will">
+        </a>
+        <figcaption><span>Visual reference</span>Select the option to browse for a file. Find the Car Insurance.xlsx dataset in your files. A preview of the dataset will</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>You are now brought to the join diagram where you can define the joins between the different tables in the dataset. These joins may have been made automatically. If not, make sure that all Customer ID columns are set as attributes. Do this by selecting the box for the Customer Premiums table. Find the Customer ID column. Select the &quot;#&quot; icon next to it and choose Attribute from the drop down. Do the same for the Customer ID column in each table in the dataset. If you notice any other ID columns such as Driver ID that have the &quot;#&quot; icon, change them to attributes as well.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-003.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-003.png" width="1428" height="832" loading="lazy" alt="You are now brought to the join diagram where you can define the joins between the different tables in the dataset. Thes">
+        </a>
+        <figcaption><span>Visual reference</span>You are now brought to the join diagram where you can define the joins between the different tables in the dataset. Thes</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Premiums table. Under Join To select the Policies table. A line will appear connecting the two tables. Repeat this to join the and Insurance Claims and Drivers Tables to Customer Premiums.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-004.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-004.png" width="1622" height="948" loading="lazy" alt="Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Pre">
+        </a>
+        <figcaption><span>Visual reference</span>Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Pre</figcaption>
+      </figure>
+    
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-005.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-005.png" width="1806" height="1224" loading="lazy" alt="Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Pre">
+        </a>
+        <figcaption><span>Visual reference</span>Now that the datatypes are correct, you can join these tables using the Customer ID column. Right-click the Customer Pre</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the icon at the middle of each connection to inspect it. Ensure that the tables are joined on the Customer ID column as expected. For the connection between Customer Premiums and Insurance Claims, change the join type to Left</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-006.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-006.png" width="1228" height="510" loading="lazy" alt="Select the icon at the middle of each connection to inspect it. Ensure that the tables are joined on the Customer ID col">
+        </a>
+        <figcaption><span>Visual reference</span>Select the icon at the middle of each connection to inspect it. Ensure that the tables are joined on the Customer ID col</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>For the connection between Customer Premiums and Insurance Claims, add the following join conditions</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-007.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-007.png" width="1228" height="526" loading="lazy" alt="For the connection between Customer Premiums and Insurance Claims, add the following join conditions">
+        </a>
+        <figcaption><span>Visual reference</span>For the connection between Customer Premiums and Insurance Claims, add the following join conditions</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Right-click on the Policies table and select Always Include in Query. Do the same for the Customer Premiums table, this time also selecting Preserve Grain.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-008.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-008.png" width="394" height="526" loading="lazy" alt="Right-click on the Policies table and select Always Include in Query. Do the same for the Customer Premiums table, this">
+        </a>
+        <figcaption><span>Visual reference</span>Right-click on the Policies table and select Always Include in Query. Do the same for the Customer Premiums table, this</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>You have now created a self-service data model based on your data file. Select the Save icon in the top right corner. Give the dataset the name Customer Insurance and select OK.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-009.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-009.png" width="1046" height="690" loading="lazy" alt="You have now created a self-service data model based on your data file. Select the Save icon in the top right corner. Gi">
+        </a>
+        <figcaption><span>Visual reference</span>You have now created a self-service data model based on your data file. Select the Save icon in the top right corner. Gi</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the Create Workbook button to open a new workbook with your dataset.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-010.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-010.png" width="674" height="178" loading="lazy" alt="Select the Create Workbook button to open a new workbook with your dataset.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the Create Workbook button to open a new workbook with your dataset.</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-1-lab-2" data-section="1" data-search="Upload and Explore Customer Data Enable AI Features for Dataset Your dataset is uploaded and ready for analysis. You may now move to the next lab. From the workbook interface we can enable features like Auto-Insights and Assistant for this dataset. Right-click the dataset name and choose Inspect. On the General tab ensure that the box next to Enable Insights is checked. Select the Search tab. Here you will index the dataset so that AI Assistant can be used on it. Under Index Dataset For choose Assistant. By default, all columns are included, exclude any columns that you will not use, such as Customer ID. Under Synonyms add alternate names for each column that they may be called by. This improves the assistant&#x27;s ability to understand when you are referring to them. Select Save then Run Now. Close the popup window.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 1 / Lab 2</span>
+            <h3>Enable AI Features for Dataset</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-1-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-1-2">
+              <input id="done-1-2" type="checkbox" data-lab-id="1-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Turn on AI-ready dataset settings.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Insights enabled and the dataset indexed for Assistant.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Exclude noisy ID columns from search and add business-friendly synonyms.</p></div>
+        </div>
+        
+        <p>Your dataset is uploaded and ready for analysis. You may now move to the next lab.</p>
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>From the workbook interface we can enable features like Auto-Insights and Assistant for this dataset. Right-click the dataset name and choose Inspect.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-011.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-011.png" width="686" height="478" loading="lazy" alt="From the workbook interface we can enable features like Auto-Insights and Assistant for this dataset. Right-click the da">
+        </a>
+        <figcaption><span>Visual reference</span>From the workbook interface we can enable features like Auto-Insights and Assistant for this dataset. Right-click the da</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>On the General tab ensure that the box next to Enable Insights is checked.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-012.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-012.png" width="1594" height="864" loading="lazy" alt="On the General tab ensure that the box next to Enable Insights is checked.">
+        </a>
+        <figcaption><span>Visual reference</span>On the General tab ensure that the box next to Enable Insights is checked.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the Search tab. Here you will index the dataset so that AI Assistant can be used on it. Under Index Dataset For choose Assistant. By default, all columns are included, exclude any columns that you will not use, such as Customer ID. Under Synonyms add alternate names for each column that they may be called by. This improves the assistant&#x27;s ability to understand when you are referring to them.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-013.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-013.png" width="1594" height="744" loading="lazy" alt="Select the Search tab. Here you will index the dataset so that AI Assistant can be used on it. Under Index Dataset For c">
+        </a>
+        <figcaption><span>Visual reference</span>Select the Search tab. Here you will index the dataset so that AI Assistant can be used on it. Under Index Dataset For c</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select Save then Run Now. Close the popup window.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-014.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-014.png" width="1594" height="1098" loading="lazy" alt="Select Save then Run Now. Close the popup window.">
+        </a>
+        <figcaption><span>Visual reference</span>Select Save then Run Now. Close the popup window.</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-1" class="pager-link">Previous: Lab 1</a><a href="#section-1-lab-3" class="pager-link primary">Next: Lab 3</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-1-lab-3" data-section="1" data-search="Upload and Explore Customer Data Explore customer data with Auto-Insights You will use various AI features of OAC to explore your data. Begin by selecting the lightbulb icon and navigate to the Insights tab. The Auto-Insights feature scans the dataset and visualizes interesting information. Scroll through the insights to learn more about this data. When you find any visualizations that you feel are insightful, add them to the canvas by selecting the plus icon. Once you are finished exploring Auto-Insights right-click Canvas 1 at the bottom of the screen. Choose Rename and call it Auto-Insights. Auto-Insight results depend on the table you select preserve grain for. Only measure from this table will be available.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 1 / Lab 3</span>
+            <h3>Explore customer data with Auto-Insights</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-1-lab-3">Copy Link</button>
+            <label class="complete-toggle" for="done-1-3">
+              <input id="done-1-3" type="checkbox" data-lab-id="1-3">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Use Auto-Insights to quickly profile the customer data.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Useful generated visuals collected on an Auto-Insights canvas.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Insight results depend on the table selected for preserve grain.</p></div>
+        </div>
+        
+        
+        <div class="note-box"><strong>Note:</strong> Auto-Insight results depend on the table you select preserve grain for. Only measure from this table will be available.</div>
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>You will use various AI features of OAC to explore your data. Begin by selecting the lightbulb icon and navigate to the Insights tab.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-015.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-015.png" width="918" height="768" loading="lazy" alt="You will use various AI features of OAC to explore your data. Begin by selecting the lightbulb icon and navigate to the">
+        </a>
+        <figcaption><span>Visual reference</span>You will use various AI features of OAC to explore your data. Begin by selecting the lightbulb icon and navigate to the</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>The Auto-Insights feature scans the dataset and visualizes interesting information. Scroll through the insights to learn more about this data.</p>
+              
+            </li>
+            
+            <li>
+              <p>When you find any visualizations that you feel are insightful, add them to the canvas by selecting the plus icon.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-016.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-016.png" width="1810" height="1342" loading="lazy" alt="When you find any visualizations that you feel are insightful, add them to the canvas by selecting the plus icon.">
+        </a>
+        <figcaption><span>Visual reference</span>When you find any visualizations that you feel are insightful, add them to the canvas by selecting the plus icon.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Once you are finished exploring Auto-Insights right-click Canvas 1 at the bottom of the screen. Choose Rename and call it Auto-Insights.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-017.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-017.png" width="652" height="650" loading="lazy" alt="Once you are finished exploring Auto-Insights right-click Canvas 1 at the bottom of the screen. Choose Rename and call i">
+        </a>
+        <figcaption><span>Visual reference</span>Once you are finished exploring Auto-Insights right-click Canvas 1 at the bottom of the screen. Choose Rename and call i</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-2" class="pager-link">Previous: Lab 2</a><a href="#section-1-lab-4" class="pager-link primary">Next: Lab 4</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-1-lab-4" data-section="1" data-search="Upload and Explore Customer Data Use Explain to understand columns of interest Next you will use the Explain feature, which gives you information about individual columns and how they relate to the dataset. A potentially interesting column in this dataset is Good Driver Flag under the Drivers folder. To learn more about this column, right-click on it then choose Explain Good Driver Flag. Go through each section to learn more about Good Driver Flag in this dataset. Save any visualizations you find insightful to the canvas by selecting the check mark in the top right. Hit Add Selected when you&#x27;re finished and a new canvas will be created with the chosen visualizations. Continue to use the explain feature on additional columns that you find interesting in the dataset and add any visualizations you like to the workbook.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 1 / Lab 4</span>
+            <h3>Use Explain to understand columns of interest</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-1-lab-4">Copy Link</button>
+            <label class="complete-toggle" for="done-1-4">
+              <input id="done-1-4" type="checkbox" data-lab-id="1-4">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Use Explain to investigate important columns.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Column-level explanations and selected visuals added to the workbook.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Start with Good Driver Flag, then repeat on columns that matter to the scenario.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Next you will use the Explain feature, which gives you information about individual columns and how they relate to the dataset. A potentially interesting column in this dataset is Good Driver Flag under the Drivers folder. To learn more about this column, right-click on it then choose Explain Good Driver Flag.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-018.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-018.png" width="732" height="854" loading="lazy" alt="Next you will use the Explain feature, which gives you information about individual columns and how they relate to the d">
+        </a>
+        <figcaption><span>Visual reference</span>Next you will use the Explain feature, which gives you information about individual columns and how they relate to the d</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Go through each section to learn more about Good Driver Flag in this dataset. Save any visualizations you find insightful to the canvas by selecting the check mark in the top right. Hit Add Selected when you&#x27;re finished and a new canvas will be created with the chosen visualizations.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-019.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-019.png" width="1916" height="1186" loading="lazy" alt="Go through each section to learn more about Good Driver Flag in this dataset. Save any visualizations you find insightfu">
+        </a>
+        <figcaption><span>Visual reference</span>Go through each section to learn more about Good Driver Flag in this dataset. Save any visualizations you find insightfu</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Continue to use the explain feature on additional columns that you find interesting in the dataset and add any visualizations you like to the workbook.</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-3" class="pager-link">Previous: Lab 3</a><a href="#section-1-lab-5" class="pager-link primary">Next: Lab 5</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-1-lab-5" data-section="1" data-search="Upload and Explore Customer Data Use AI Assistant to explore your data with natural language. You have now used the powerful AI features of Oracle Analytics to explore and understand your customer data. This is the last lab of this section, you may move onto the next section. Now that you have explored the data a bit, you now have context to guide the questions you ask to the Oracle Analytics AI Assistant. Begin by creating a new canvas and renaming it AI Assistant. Select the lightbulb icon again and choose Assistant. Now you can ask questions using natural language and the Oracle Analytics AI Assistant will generate visualizations for you. Begin by asking it &quot;Show me Claim Amount by State&quot;. You can add the visualization to the canvas with the plus icon. After each line of questioning, select the clear assistant history button to clear the context For the next line of questioning ask it to &quot;Show me claim amount by date of incident month&quot;. Follow up by asking it to &quot;Change the chart type to bar&quot;. Add the visualization to the canvas. Continue asking the AI Assistant questions to learn more about the data. These can be general business questions like &quot;Is there a correlation between Discount and Quantity Ordered&quot; or pointed questions to create specific visualizations. Questions can require external context beyond what the dataset provides. Remember that you can ask follow-up questions to do things like add filters, change visualization type, or add data. Add any visualizations you like to the canvas.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 1 / Lab 5</span>
+            <h3>Use AI Assistant to explore your data with natural language.</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-1-lab-5">Copy Link</button>
+            <label class="complete-toggle" for="done-1-5">
+              <input id="done-1-5" type="checkbox" data-lab-id="1-5">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Ask natural-language questions with AI Assistant.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Assistant-generated visuals for claims, dates, and follow-up exploration.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Clear Assistant history between unrelated question threads.</p></div>
+        </div>
+        
+        <p>You have now used the powerful AI features of Oracle Analytics to explore and understand your customer data. This is the last lab of this section, you may move onto the next section.</p>
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Now that you have explored the data a bit, you now have context to guide the questions you ask to the Oracle Analytics AI Assistant. Begin by creating a new canvas and renaming it AI Assistant.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-020.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-020.png" width="682" height="318" loading="lazy" alt="Now that you have explored the data a bit, you now have context to guide the questions you ask to the Oracle Analytics A">
+        </a>
+        <figcaption><span>Visual reference</span>Now that you have explored the data a bit, you now have context to guide the questions you ask to the Oracle Analytics A</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the lightbulb icon again and choose Assistant.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-021.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-021.png" width="904" height="264" loading="lazy" alt="Select the lightbulb icon again and choose Assistant.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the lightbulb icon again and choose Assistant.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now you can ask questions using natural language and the Oracle Analytics AI Assistant will generate visualizations for you. Begin by asking it <span class="inline-prompt">&quot;Show me Claim Amount by State&quot;</span>. You can add the visualization to the canvas with the plus icon.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-022.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-022.png" width="904" height="802" loading="lazy" alt="Now you can ask questions using natural language and the Oracle Analytics AI Assistant will generate visualizations for">
+        </a>
+        <figcaption><span>Visual reference</span>Now you can ask questions using natural language and the Oracle Analytics AI Assistant will generate visualizations for</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>After each line of questioning, select the clear assistant history button to clear the context</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-023.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-023.png" width="904" height="264" loading="lazy" alt="After each line of questioning, select the clear assistant history button to clear the context">
+        </a>
+        <figcaption><span>Visual reference</span>After each line of questioning, select the clear assistant history button to clear the context</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>For the next line of questioning ask it to <span class="inline-prompt">&quot;Show me claim amount by date of incident month&quot;</span>. Follow up by asking it to <span class="inline-prompt">&quot;Change the chart type to bar&quot;</span>. Add the visualization to the canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-024.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-024.png" width="902" height="1548" loading="lazy" alt="For the next line of questioning ask it to &quot;Show me claim amount by date of incident month&quot;. Follow up by asking it to &quot;">
+        </a>
+        <figcaption><span>Visual reference</span>For the next line of questioning ask it to &quot;Show me claim amount by date of incident month&quot;. Follow up by asking it to &quot;</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Continue asking the AI Assistant questions to learn more about the data. These can be general business questions like <span class="inline-prompt">&quot;Is there a correlation between Discount and Quantity Ordered&quot;</span> or pointed questions to create specific visualizations. Questions can require external context beyond what the dataset provides. Remember that you can ask follow-up questions to do things like add filters, change visualization type, or add data. Add any visualizations you like to the canvas.</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-4" class="pager-link">Previous: Lab 4</a><a href="#section-2-lab-1" class="pager-link primary">Next: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-2">
+              <div class="section-header">
+                <span class="section-number">2</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Create calculations</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>You need to create several calculations that will be used in creating visualizations in the following sections. These calculations include insurance industry terms such as loss ratio and lifetime value.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Create the measures that make the insurance churn story measurable.</strong></div>
+                <div><span>End State</span><strong>Reusable counts, averages, loss ratio, churn rate, and customer LTV calculations.</strong></div>
+                <div><span>Scope</span><strong>2 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-2-lab-1">Lab 1</a><a href="#section-2-lab-2">Lab 2</a></div>
+              
+      <article class="lab-card" id="section-2-lab-1" data-section="2" data-search="Create calculations Create supporting calculations You will begin by creating supporting calculations. These will be used in more complex calculations, as well as directly in visualizations. Right-click My Calculations and choose Create Calculation... In the name field type Policy Count. The area on the right lists categories of functions you can use in calculations. Expand the Aggregate section and double-click CountDistinct. This adds the function syntax to your calculation. Feel free to explore the functions section and learn what options there are for function creation. Select column and choose Customer ID from the Policies folder. Select Validate then Save (validate all calculations before saving them). Repeat the same process for a calculation called Claim Count. Follow the same steps but use the Claim ID column instead. And one more time repeat the process for a calculation called Driver Count using the Driver ID column. Next create the calculation Churned Policy Count. This uses a different approach, counting all instances of Renewal Status that have the value &quot;churned&quot;. Use the logic pictured below. When typing in column names, select them from the dropdown menu that appears. A column is properly referenced when it appears in blue. The final &quot;count&quot; calculation you create will be called Renewal At Risk Count. This counts customers that the company thinks are at risk of not renewing their policy. Refer to the logic below, it is the same as the previous calculation but replacing &#x27;churned&#x27; with &#x27;value at risk&#x27; You will now make calculations for average values. The first is Avg Out of Pocket. Use the below logic for it. Additionally create calculations Avg Insurance Paid and Avg Claim Amount. Use the same logic as below but instead replace Customer Out of Pocket with Insurance Paid and Claim Amount. The second average function is Average Customer Lifespan. This counts the number of times a customer has renewed their policy, then multiplies it by 6 to estimate the total number of months they have been with the company.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 2 / Lab 1</span>
+            <h3>Create supporting calculations</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-2-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-2-1">
+              <input id="done-2-1" type="checkbox" data-lab-id="2-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Create supporting calculations used by the dashboards.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Counts and averages for policies, claims, drivers, payouts, and lifespan.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Validate every calculation before saving it.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>You will begin by creating supporting calculations. These will be used in more complex calculations, as well as directly in visualizations. Right-click My Calculations and choose Create Calculation...</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-025.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-025.png" width="824" height="358" loading="lazy" alt="You will begin by creating supporting calculations. These will be used in more complex calculations, as well as directly">
+        </a>
+        <figcaption><span>Visual reference</span>You will begin by creating supporting calculations. These will be used in more complex calculations, as well as directly</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>In the name field type Policy Count. The area on the right lists categories of functions you can use in calculations. Expand the Aggregate section and double-click CountDistinct. This adds the function syntax to your calculation. Feel free to explore the functions section and learn what options there are for function creation.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-026.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-026.png" width="508" height="908" loading="lazy" alt="In the name field type Policy Count. The area on the right lists categories of functions you can use in calculations. Ex">
+        </a>
+        <figcaption><span>Visual reference</span>In the name field type Policy Count. The area on the right lists categories of functions you can use in calculations. Ex</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select column and choose Customer ID from the Policies folder. Select Validate then Save (validate all calculations before saving them).</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-027.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-027.png" width="1429" height="717" loading="lazy" alt="Select column and choose Customer ID from the Policies folder. Select Validate then Save (validate all calculations befo">
+        </a>
+        <figcaption><span>Visual reference</span>Select column and choose Customer ID from the Policies folder. Select Validate then Save (validate all calculations befo</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Repeat the same process for a calculation called Claim Count. Follow the same steps but use the Claim ID column instead.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-028.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-028.png" width="1988" height="992" loading="lazy" alt="Repeat the same process for a calculation called Claim Count. Follow the same steps but use the Claim ID column instead.">
+        </a>
+        <figcaption><span>Visual reference</span>Repeat the same process for a calculation called Claim Count. Follow the same steps but use the Claim ID column instead.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>And one more time repeat the process for a calculation called Driver Count using the Driver ID column.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-029.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-029.png" width="1429" height="717" loading="lazy" alt="And one more time repeat the process for a calculation called Driver Count using the Driver ID column.">
+        </a>
+        <figcaption><span>Visual reference</span>And one more time repeat the process for a calculation called Driver Count using the Driver ID column.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next create the calculation Churned Policy Count. This uses a different approach, counting all instances of Renewal Status that have the value <span class="inline-prompt">&quot;churned&quot;</span>. Use the logic pictured below. When typing in column names, select them from the dropdown menu that appears. A column is properly referenced when it appears in blue.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-030.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-030.png" width="1429" height="714" loading="lazy" alt="Next create the calculation Churned Policy Count. This uses a different approach, counting all instances of Renewal Stat">
+        </a>
+        <figcaption><span>Visual reference</span>Next create the calculation Churned Policy Count. This uses a different approach, counting all instances of Renewal Stat</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>The final <span class="inline-prompt">&quot;count&quot;</span> calculation you create will be called Renewal At Risk Count. This counts customers that the company thinks are at risk of not renewing their policy. Refer to the logic below, it is the same as the previous calculation but replacing &#x27;churned&#x27; with &#x27;value at risk&#x27;</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-031.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-031.png" width="1429" height="714" loading="lazy" alt="The final &quot;count&quot; calculation you create will be called Renewal At Risk Count. This counts customers that the company th">
+        </a>
+        <figcaption><span>Visual reference</span>The final &quot;count&quot; calculation you create will be called Renewal At Risk Count. This counts customers that the company th</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>You will now make calculations for average values. The first is Avg Out of Pocket. Use the below logic for it. Additionally create calculations Avg Insurance Paid and Avg Claim Amount. Use the same logic as below but instead replace Customer Out of Pocket with Insurance Paid and Claim Amount.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-032.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-032.png" width="1994" height="992" loading="lazy" alt="You will now make calculations for average values. The first is Avg Out of Pocket. Use the below logic for it. Additiona">
+        </a>
+        <figcaption><span>Visual reference</span>You will now make calculations for average values. The first is Avg Out of Pocket. Use the below logic for it. Additiona</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>The second average function is Average Customer Lifespan. This counts the number of times a customer has renewed their policy, then multiplies it by 6 to estimate the total number of months they have been with the company.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-033.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-033.png" width="1429" height="714" loading="lazy" alt="The second average function is Average Customer Lifespan. This counts the number of times a customer has renewed their p">
+        </a>
+        <figcaption><span>Visual reference</span>The second average function is Average Customer Lifespan. This counts the number of times a customer has renewed their p</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-1-lab-5" class="pager-link">Previous: Lab 5</a><a href="#section-2-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-2-lab-2" data-section="2" data-search="Create calculations Create industry-specific calculations (loss ratio, churn rate and lifetime value) Now that you have created supporting calculations, it&#x27;s time to create our industry-specific calculations. Begin by creating the calculation for loss ratio. In insurance, the loss ratio is the ratio of insurance claims paid to premiums collected. Ensure that your calculation looks like the below image. Now create a Churn Rate calculation based off the Churned Policy Count Function you created in the last lab. This is a measure of rate at which customers leave the company&#x27;s services. Calculations can be nested inside other calculations and referenced just like a data column. Use the below logic Now you will create a lifetime value calculation. In insurance, customer lifetime value is the net present value of a customer. Name it Customer LTV and refer to the image below to fill in the dialog box. It finds the difference in a customer&#x27;s premium and how much they have been paid out in claims, then multiplies this by the number of policy payments this customer is expected to pay for the rest of the time they are with the company. The final calculation, Average LTV, Which just averages out the LTV calculation you made by customer.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 2 / Lab 2</span>
+            <h3>Create industry-specific calculations (loss ratio, churn rate and lifetime value)</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-2-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-2-2">
+              <input id="done-2-2" type="checkbox" data-lab-id="2-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Create insurance-specific calculations.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Loss Ratio, Churn Rate, Customer LTV, and Average LTV.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Use saved calculations as building blocks instead of duplicating logic.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Now that you have created supporting calculations, it&#x27;s time to create our industry-specific calculations. Begin by creating the calculation for loss ratio. In insurance, the loss ratio is the ratio of insurance claims paid to premiums collected. Ensure that your calculation looks like the below image.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-034.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-034.png" width="1478" height="996" loading="lazy" alt="Now that you have created supporting calculations, it&#x27;s time to create our industry-specific calculations. Begin by crea">
+        </a>
+        <figcaption><span>Visual reference</span>Now that you have created supporting calculations, it&#x27;s time to create our industry-specific calculations. Begin by crea</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now create a Churn Rate calculation based off the Churned Policy Count Function you created in the last lab. This is a measure of rate at which customers leave the company&#x27;s services. Calculations can be nested inside other calculations and referenced just like a data column. Use the below logic</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-035.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-035.png" width="1480" height="990" loading="lazy" alt="Now create a Churn Rate calculation based off the Churned Policy Count Function you created in the last lab. This is a m">
+        </a>
+        <figcaption><span>Visual reference</span>Now create a Churn Rate calculation based off the Churned Policy Count Function you created in the last lab. This is a m</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now you will create a lifetime value calculation. In insurance, customer lifetime value is the net present value of a customer. Name it Customer LTV and refer to the image below to fill in the dialog box. It finds the difference in a customer&#x27;s premium and how much they have been paid out in claims, then multiplies this by the number of policy payments this customer is expected to pay for the rest of the time they are with the company.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-036.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-036.png" width="1988" height="992" loading="lazy" alt="Now you will create a lifetime value calculation. In insurance, customer lifetime value is the net present value of a cu">
+        </a>
+        <figcaption><span>Visual reference</span>Now you will create a lifetime value calculation. In insurance, customer lifetime value is the net present value of a cu</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>The final calculation, Average LTV, Which just averages out the LTV calculation you made by customer.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-037.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-037.png" width="1988" height="992" loading="lazy" alt="The final calculation, Average LTV, Which just averages out the LTV calculation you made by customer.">
+        </a>
+        <figcaption><span>Visual reference</span>The final calculation, Average LTV, Which just averages out the LTV calculation you made by customer.</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-2-lab-1" class="pager-link">Previous: Lab 1</a><a href="#section-3-lab-1" class="pager-link primary">Next: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-3">
+              <div class="section-header">
+                <span class="section-number">3</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Draft &quot;Overview&quot; Canvas</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>Now that you have explored your data and created necessary calculations, you can begin drafting your Canvas. First you will create a canvas that gives you a holistic overview of the business.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Build the Business Overview canvas and add decision-support alerts.</strong></div>
+                <div><span>End State</span><strong>A styled overview dashboard with trends, tiles, maps, and churn indicators.</strong></div>
+                <div><span>Scope</span><strong>3 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-3-lab-1">Lab 1</a><a href="#section-3-lab-2">Lab 2</a><a href="#section-3-lab-3">Lab 3</a></div>
+              
+      <article class="lab-card" id="section-3-lab-1" data-section="3" data-search="Draft &quot;Overview&quot; Canvas Create Visualizations Begin by creating a new canvas. Rename it to Business Overview by right-clicking the canvas name. First, create a title for Canvas. Select the Visualizations tab. Find the Text Box visualization type and drag it onto the canvas. Select Edit Text then type Auto Insurance Company Business Overview. Bold and italicize the text and format it like the image below. The top text is size 36 and the bottom is 22. To populate this Canvas, you can begin by using visualizations you created while exploring your data. Return to the canvas titled Ai Assistant and find the bar chart of Claim Amount by Date of Incident. Right-click it to Copy Visualization under the Edit tab, then paste it onto the Business Overview canvas. It looks like claims are increasing over time. To highlight this trend, right-click the visualization and under Add Statistics choose Trend Line. Next find the map visualization of Claim Amount by State on the AI Assistant canvas. Copy it and paste it on the Business Overview canvas. Now you will create the rest of the visualizations for this Canvas. It will feature several tile visualizations. Make your first one by finding the Claim Amount column under the Insurance Claims folder. Right-click, choose Pick Visualization... and find the Tile icon. Additionally command-select (or shift-select on Windows) the Claims Count, Avg Claim Amount, and Avg Insurance Paid columns. Drag them under the Values Section. Repeat the same process for the next tile visualization. For it, command-select the Policy Count and Avg Out of Pocket from the calculations folder, and Number of Insured Drivers and Age from the Drivers folder. Right-click to Pick Visualization... and choose the tile icon. Right-click the Age column under Values. Under aggregate change the method to Average. Do the same for the Number of Insured Drivers column. Select Avg Customer Lifespan, and Churn Rate from the calculations folder. Create a tile visualization. For your last tile, command-select Loss Ratio from the calculations folder, Insurance Paid from the Insurance Claims folder, and Premium Amount from the Customer Premiums folder and create the tile visualization. Next you will create a donut chart. Command-select Churned Policy Count from the calculation folder and Household Type from the Policies folder. Pick the donut chart icon. For your final visualization, command-select Churn Rate, and Renewal At Risk from the calculations folder and Premium Renewal Month from the Customer Premiums folder. Create a combo(line) chart. Additionally command-select Premium Amount from the Customer Premiums folder and Churned Policy Count from the calculations and drag them to the Tooltip section. Right-click Renewal At Risk under the Values and choose Y2 Axis. This allows us to compare the 2 measures despite their different scales. Additionally, right-click it and choose Bar for the display type. You want to highlight months that were under the churn rate target of 4%. Right-click the line chart and under Add Statistics choose Reference Line. Change the selection for Function to Constant and set the constant to 0.04. Change Name to Custom and type in Churn Goal. Optionally also change the reference line color or pattern.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 3 / Lab 1</span>
+            <h3>Create Visualizations</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-3-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-3-1">
+              <input id="done-3-1" type="checkbox" data-lab-id="3-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Assemble the Business Overview canvas.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Overview visuals covering claims, policies, churn, renewals, and geography.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Use copied AI Assistant visuals where they already answer the business question.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Begin by creating a new canvas. Rename it to Business Overview by right-clicking the canvas name.</p>
+              
+            </li>
+            
+            <li>
+              <p>First, create a title for Canvas. Select the Visualizations tab. Find the Text Box visualization type and drag it onto the canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-038.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-038.png" width="450" height="1396" loading="lazy" alt="First, create a title for Canvas. Select the Visualizations tab. Find the Text Box visualization type and drag it onto t">
+        </a>
+        <figcaption><span>Visual reference</span>First, create a title for Canvas. Select the Visualizations tab. Find the Text Box visualization type and drag it onto t</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select Edit Text then type Auto Insurance Company Business Overview. Bold and italicize the text and format it like the image below. The top text is size 36 and the bottom is 22.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-039.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-039.png" width="1104" height="606" loading="lazy" alt="Select Edit Text then type Auto Insurance Company Business Overview. Bold and italicize the text and format it like the">
+        </a>
+        <figcaption><span>Visual reference</span>Select Edit Text then type Auto Insurance Company Business Overview. Bold and italicize the text and format it like the</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>To populate this Canvas, you can begin by using visualizations you created while exploring your data. Return to the canvas titled Ai Assistant and find the bar chart of Claim Amount by Date of Incident. Right-click it to Copy Visualization under the Edit tab, then paste it onto the Business Overview canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-040.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-040.png" width="900" height="732" loading="lazy" alt="To populate this Canvas, you can begin by using visualizations you created while exploring your data. Return to the canv">
+        </a>
+        <figcaption><span>Visual reference</span>To populate this Canvas, you can begin by using visualizations you created while exploring your data. Return to the canv</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>It looks like claims are increasing over time. To highlight this trend, right-click the visualization and under Add Statistics choose Trend Line.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-041.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-041.png" width="748" height="558" loading="lazy" alt="It looks like claims are increasing over time. To highlight this trend, right-click the visualization and under Add Stat">
+        </a>
+        <figcaption><span>Visual reference</span>It looks like claims are increasing over time. To highlight this trend, right-click the visualization and under Add Stat</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next find the map visualization of Claim Amount by State on the AI Assistant canvas. Copy it and paste it on the Business Overview canvas.</p>
+              
+            </li>
+            
+            <li>
+              <p>Now you will create the rest of the visualizations for this Canvas. It will feature several tile visualizations. Make your first one by finding the Claim Amount column under the Insurance Claims folder. Right-click, choose Pick Visualization... and find the Tile icon.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-042.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-042.png" width="980" height="1422" loading="lazy" alt="Now you will create the rest of the visualizations for this Canvas. It will feature several tile visualizations. Make yo">
+        </a>
+        <figcaption><span>Visual reference</span>Now you will create the rest of the visualizations for this Canvas. It will feature several tile visualizations. Make yo</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Additionally command-select (or shift-select on Windows) the Claims Count, Avg Claim Amount, and Avg Insurance Paid columns. Drag them under the Values Section.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-043.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-043.png" width="1012" height="1532" loading="lazy" alt="Additionally command-select (or shift-select on Windows) the Claims Count, Avg Claim Amount, and Avg Insurance Paid colu">
+        </a>
+        <figcaption><span>Visual reference</span>Additionally command-select (or shift-select on Windows) the Claims Count, Avg Claim Amount, and Avg Insurance Paid colu</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Repeat the same process for the next tile visualization. For it, command-select the Policy Count and Avg Out of Pocket from the calculations folder, and Number of Insured Drivers and Age from the Drivers folder. Right-click to Pick Visualization... and choose the tile icon.</p>
+              
+            </li>
+            
+            <li>
+              <p>Right-click the Age column under Values. Under aggregate change the method to Average. Do the same for the Number of Insured Drivers column.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-044.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-044.png" width="760" height="614" loading="lazy" alt="Right-click the Age column under Values. Under aggregate change the method to Average. Do the same for the Number of Ins">
+        </a>
+        <figcaption><span>Visual reference</span>Right-click the Age column under Values. Under aggregate change the method to Average. Do the same for the Number of Ins</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select Avg Customer Lifespan, and Churn Rate from the calculations folder. Create a tile visualization.</p>
+              
+            </li>
+            
+            <li>
+              <p>For your last tile, command-select Loss Ratio from the calculations folder, Insurance Paid from the Insurance Claims folder, and Premium Amount from the Customer Premiums folder and create the tile visualization.</p>
+              
+            </li>
+            
+            <li>
+              <p>Next you will create a donut chart. Command-select Churned Policy Count from the calculation folder and Household Type from the Policies folder. Pick the donut chart icon.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-045.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-045.png" width="976" height="1028" loading="lazy" alt="Next you will create a donut chart. Command-select Churned Policy Count from the calculation folder and Household Type f">
+        </a>
+        <figcaption><span>Visual reference</span>Next you will create a donut chart. Command-select Churned Policy Count from the calculation folder and Household Type f</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>For your final visualization, command-select Churn Rate, and Renewal At Risk from the calculations folder and Premium Renewal Month from the Customer Premiums folder. Create a combo(line) chart. Additionally command-select Premium Amount from the Customer Premiums folder and Churned Policy Count from the calculations and drag them to the Tooltip section.</p>
+              
+            </li>
+            
+            <li>
+              <p>Right-click Renewal At Risk under the Values and choose Y2 Axis. This allows us to compare the 2 measures despite their different scales. Additionally, right-click it and choose Bar for the display type.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-046.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-046.png" width="462" height="682" loading="lazy" alt="Right-click Renewal At Risk under the Values and choose Y2 Axis. This allows us to compare the 2 measures despite their">
+        </a>
+        <figcaption><span>Visual reference</span>Right-click Renewal At Risk under the Values and choose Y2 Axis. This allows us to compare the 2 measures despite their</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>You want to highlight months that were under the churn rate target of 4%. Right-click the line chart and under Add Statistics choose Reference Line. Change the selection for Function to Constant and set the constant to 0.04. Change Name to Custom and type in Churn Goal. Optionally also change the reference line color or pattern.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-047.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-047.png" width="1616" height="1184" loading="lazy" alt="You want to highlight months that were under the churn rate target of 4%. Right-click the line chart and under Add Stati">
+        </a>
+        <figcaption><span>Visual reference</span>You want to highlight months that were under the churn rate target of 4%. Right-click the line chart and under Add Stati</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-2-lab-2" class="pager-link">Previous: Lab 2</a><a href="#section-3-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-3-lab-2" data-section="3" data-search="Draft &quot;Overview&quot; Canvas Add Alerting Mechanisms to Canvas Adding alerting mechanisms is a key step to making effective dashboards that can support decision making. You will add alerting mechanisms to tile visualizations and line charts to highlight when values cross specific thresholds. Select the tile displaying Loss Ratio. You would like to add a conditional formatting rule to color this text red when the value is above the threshold of 60% and green otherwise. Right-click on the visualization and choose Manage Rules... on the Conditional Formatting tab. Name the rule Loss Ratio Flag and choose the Loss Ratio column. Select the first preset and type in 0.6 for the first condition, the second will automatically populate. In its current form this rule will turn the background a different color, not the text. To change this, select the green box next to the first rule. Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green. Repeat the same approach, selecting the red box and changing its selection to a red font color. Select Save when you&#x27;re finished. Notice the text is now green because its value is less than 0.60. Next you will add similar flags for the tile displaying Churn Rate and Avg Customer Lifespan. Right-click it and choose Manage Rules... on the Conditional Formatting tab. Create a rule called Retention Goal. Select the Average Customer Lifespan column and the first color preset. In the first target type 48. Set the rules so that the text is red when the value is less than 48, and green otherwise. Select the plus icon to create another conditional formatting rule. Name this rule Churn Rate Flag and select the Churn Rate column. Create conditions so that the text is red when this value is 0.04 or higher, and red otherwise. Select Save when finished. Next you will update the colors used in the map visualization to highlight states where there you are paying out the most for claims. Right-click the on the visualization and on the Color tab choose Manage Assignments.... In the section for Claim Amount type 3 into the box for Number of steps. Select the dropdown arrow and choose the red/yellow/green step colors. Reverse the order so that high values are red. Select Done.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 3 / Lab 2</span>
+            <h3>Add Alerting Mechanisms to Canvas</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-3-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-3-2">
+              <input id="done-3-2" type="checkbox" data-lab-id="3-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Add alerting mechanisms to the overview dashboard.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Conditional formatting and reference lines that highlight threshold breaches.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Change font colors, not only background colors, when the tile needs readable status text.</p></div>
+        </div>
+        
+        <p>Adding alerting mechanisms is a key step to making effective dashboards that can support decision making. You will add alerting mechanisms to tile visualizations and line charts to highlight when values cross specific thresholds.</p>
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Select the tile displaying Loss Ratio. You would like to add a conditional formatting rule to color this text red when the value is above the threshold of 60% and green otherwise. Right-click on the visualization and choose Manage Rules... on the Conditional Formatting tab.</p>
+              
+            </li>
+            
+            <li>
+              <p>Name the rule Loss Ratio Flag and choose the Loss Ratio column. Select the first preset and type in 0.6 for the first condition, the second will automatically populate.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-048.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-048.png" width="996" height="534" loading="lazy" alt="Name the rule Loss Ratio Flag and choose the Loss Ratio column. Select the first preset and type in 0.6 for the first co">
+        </a>
+        <figcaption><span>Visual reference</span>Name the rule Loss Ratio Flag and choose the Loss Ratio column. Select the first preset and type in 0.6 for the first co</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>In its current form this rule will turn the background a different color, not the text. To change this, select the green box next to the first rule.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-049.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-049.png" width="1010" height="924" loading="lazy" alt="In its current form this rule will turn the background a different color, not the text. To change this, select the green">
+        </a>
+        <figcaption><span>Visual reference</span>In its current form this rule will turn the background a different color, not the text. To change this, select the green</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-050.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-050.png" width="728" height="742" loading="lazy" alt="Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green.</figcaption>
+      </figure>
+    
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-051.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-051.png" width="712" height="460" loading="lazy" alt="Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the box with an x to clear the color selection, then navigate to the Font tab to change the font color to green.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Repeat the same approach, selecting the red box and changing its selection to a red font color. Select Save when you&#x27;re finished. Notice the text is now green because its value is less than 0.60.</p>
+              
+            </li>
+            
+            <li>
+              <p>Next you will add similar flags for the tile displaying Churn Rate and Avg Customer Lifespan. Right-click it and choose Manage Rules... on the Conditional Formatting tab.</p>
+              
+            </li>
+            
+            <li>
+              <p>Create a rule called Retention Goal. Select the Average Customer Lifespan column and the first color preset. In the first target type 48. Set the rules so that the text is red when the value is less than 48, and green otherwise.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-052.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-052.png" width="1012" height="608" loading="lazy" alt="Create a rule called Retention Goal. Select the Average Customer Lifespan column and the first color preset. In the firs">
+        </a>
+        <figcaption><span>Visual reference</span>Create a rule called Retention Goal. Select the Average Customer Lifespan column and the first color preset. In the firs</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the plus icon to create another conditional formatting rule.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-053.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-053.png" width="1718" height="640" loading="lazy" alt="Select the plus icon to create another conditional formatting rule.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the plus icon to create another conditional formatting rule.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Name this rule Churn Rate Flag and select the Churn Rate column. Create conditions so that the text is red when this value is 0.04 or higher, and red otherwise. Select Save when finished.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-054.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-054.png" width="1006" height="466" loading="lazy" alt="Name this rule Churn Rate Flag and select the Churn Rate column. Create conditions so that the text is red when this val">
+        </a>
+        <figcaption><span>Visual reference</span>Name this rule Churn Rate Flag and select the Churn Rate column. Create conditions so that the text is red when this val</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next you will update the colors used in the map visualization to highlight states where there you are paying out the most for claims. Right-click the on the visualization and on the Color tab choose Manage Assignments....</p>
+              
+            </li>
+            
+            <li>
+              <p>In the section for Claim Amount type 3 into the box for Number of steps. Select the dropdown arrow and choose the red/yellow/green step colors. Reverse the order so that high values are red. Select Done.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-055.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-055.png" width="662" height="764" loading="lazy" alt="In the section for Claim Amount type 3 into the box for Number of steps. Select the dropdown arrow and choose the red/ye">
+        </a>
+        <figcaption><span>Visual reference</span>In the section for Claim Amount type 3 into the box for Number of steps. Select the dropdown arrow and choose the red/ye</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-3-lab-1" class="pager-link">Previous: Lab 1</a><a href="#section-3-lab-3" class="pager-link primary">Next: Lab 3</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-3-lab-3" data-section="3" data-search="Draft &quot;Overview&quot; Canvas Organize and style Canvas Now that you have all your visualizations created on the canvas, you need to format the visualizations so that they are legible. First, right-click the canvas name and select Canvas Properties. Here, set the Layout to Auto Fit and the Height to Screen. This will ensure a consistent Canvas size to work with. Next arrange the visualizations on the canvas. Hide the menus on the right so you can use the full screen size to arrange the visualizations similarly to the image below. Next You will update color assignments to align with your company branding. Again, under Canvas Properties, change the selection for Background to Custom. Select the box next to Fill Color. Paste the following hex code into the text box in the popup window: #0f1945. Select OK. Now to change the text color of your visualizations. Command-select to select all the visualizations on the canvas at the same time. Under the Properties tab change the selection for Font Colors to Custom and change both the Primary font color and Secondary font color to white (#ffffff). With all visualizations still selected, change the selection for Background to Custom. Select the box next to Fill Color. In the popup window paste the following characters to create a blue color: #272854. With all visualizations still selected, change the selection for Border to Round. Select just the donut chart and line chart of Churn Rate and Renewal at Risk. Under Properties in the General tab change the Legend Title Font and Legend Labels Font to white by selecting the Auto text. Check the colors that are used in each visualization. Some colors may blend into the background colors or look odd. Change any of these colors by right-clicking on a visualization and choosing Manage Assignments... under the Color tab. In the popup window select the box next to the data element whose color you want to update. Update the number formats of each visualization. Do so under the Values section (or Axis section for line charts) of the Properties tab. Make sure that all monetary measures like Claim Amount are set to currency, and that percentages like Loss Ratio are set to Percent. Additionally remove decimal places and abbreviate values as you see fit.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 3 / Lab 3</span>
+            <h3>Organize and style Canvas</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-3-lab-3">Copy Link</button>
+            <label class="complete-toggle" for="done-3-3">
+              <input id="done-3-3" type="checkbox" data-lab-id="3-3">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Make the overview canvas readable and presentation-ready.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Consistent dark canvas styling, rounded visuals, and clean number formatting.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Check contrast, legends, and number formats before moving on.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Now that you have all your visualizations created on the canvas, you need to format the visualizations so that they are legible. First, right-click the canvas name and select Canvas Properties. Here, set the Layout to Auto Fit and the Height to Screen. This will ensure a consistent Canvas size to work with.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-056.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-056.png" width="728" height="556" loading="lazy" alt="Now that you have all your visualizations created on the canvas, you need to format the visualizations so that they are">
+        </a>
+        <figcaption><span>Visual reference</span>Now that you have all your visualizations created on the canvas, you need to format the visualizations so that they are</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next arrange the visualizations on the canvas. Hide the menus on the right so you can use the full screen size to arrange the visualizations similarly to the image below.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-057.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-057.png" width="2876" height="1582" loading="lazy" alt="Next arrange the visualizations on the canvas. Hide the menus on the right so you can use the full screen size to arrang">
+        </a>
+        <figcaption><span>Visual reference</span>Next arrange the visualizations on the canvas. Hide the menus on the right so you can use the full screen size to arrang</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next You will update color assignments to align with your company branding. Again, under Canvas Properties, change the selection for Background to Custom. Select the box next to Fill Color. Paste the following hex code into the text box in the popup window: <code>#0f1945</code>. Select OK.</p>
+              
+            </li>
+            
+            <li>
+              <p>Now to change the text color of your visualizations. Command-select to select all the visualizations on the canvas at the same time. Under the Properties tab change the selection for Font Colors to Custom and change both the Primary font color and Secondary font color to white (<code>#ffffff</code>).</p>
+              
+            </li>
+            
+            <li>
+              <p>With all visualizations still selected, change the selection for Background to Custom. Select the box next to Fill Color. In the popup window paste the following characters to create a blue color: <code>#272854</code>.</p>
+              
+            </li>
+            
+            <li>
+              <p>With all visualizations still selected, change the selection for Border to Round.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-058.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-058.png" width="604" height="824" loading="lazy" alt="With all visualizations still selected, change the selection for Border to Round.">
+        </a>
+        <figcaption><span>Visual reference</span>With all visualizations still selected, change the selection for Border to Round.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select just the donut chart and line chart of Churn Rate and Renewal at Risk. Under Properties in the General tab change the Legend Title Font and Legend Labels Font to white by selecting the Auto text.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-059.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-059.png" width="604" height="580" loading="lazy" alt="Select just the donut chart and line chart of Churn Rate and Renewal at Risk. Under Properties in the General tab change">
+        </a>
+        <figcaption><span>Visual reference</span>Select just the donut chart and line chart of Churn Rate and Renewal at Risk. Under Properties in the General tab change</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Check the colors that are used in each visualization. Some colors may blend into the background colors or look odd. Change any of these colors by right-clicking on a visualization and choosing Manage Assignments... under the Color tab. In the popup window select the box next to the data element whose color you want to update.</p>
+              
+            </li>
+            
+            <li>
+              <p>Update the number formats of each visualization. Do so under the Values section (or Axis section for line charts) of the Properties tab. Make sure that all monetary measures like Claim Amount are set to currency, and that percentages like Loss Ratio are set to Percent. Additionally remove decimal places and abbreviate values as you see fit.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-060.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-060.png" width="604" height="1210" loading="lazy" alt="Update the number formats of each visualization. Do so under the Values section (or Axis section for line charts) of the">
+        </a>
+        <figcaption><span>Visual reference</span>Update the number formats of each visualization. Do so under the Values section (or Axis section for line charts) of the</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-3-lab-2" class="pager-link">Previous: Lab 2</a><a href="#section-4-lab-1" class="pager-link primary">Next: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-4">
+              <div class="section-header">
+                <span class="section-number">4</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Draft &quot;Loss Ratio&quot; Canvas</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>The next canvas you create will give insights into aspects of the business related to loss ratio. This is an important metric for insurance companies to monitor as maintaining a low loss ratio is key to profitability. Quickly identifying segments of the business where the loss ratio is higher than expected will enable the business to react quickly to unprofitable outcomes.</p><p>Instead of using a blank canvas, you will create the following canvases by copying the Business Overview canvas. This means that all canvas formatting only must be done once.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Turn the overview into a focused Loss Ratio canvas.</strong></div>
+                <div><span>End State</span><strong>A dashboard that highlights segments and geographies with high loss-ratio risk.</strong></div>
+                <div><span>Scope</span><strong>2 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-4-lab-1">Lab 1</a><a href="#section-4-lab-2">Lab 2</a></div>
+              
+      <article class="lab-card" id="section-4-lab-1" data-section="4" data-search="Draft &quot;Loss Ratio&quot; Canvas Create Visualizations Begin by right-clicking on the Business Overview canvas name and select Duplicate Canvas. A canvas named Business Overview Copy will appear. Right-click its name to rename it to Loss Ratio. Double-click the title text box and replace the Business Overview text with Loss Ratio Analysis. Delete the two line charts to create room. Select the donut chart. Change the selection under Values to Loss Ratio. Remove the selection under Color and add Good Driver Flag from the Drivers folder to Category. Change the visualization type to a horizontal bar chart. Now that this visualization is complete, right-click it and select Duplicate Visualization under the Edit tab. Repeat this until you have 4 bar charts. Place them on the right side of the canvas. For the 3 copies, replace the Good Driver Flag selection under Category with one of Gender, Martial Status, and Employment Status. If an unlabeled extra bar appears, then drag the attribute into the filters section and select the boxes next to Exclude and Nulls. You now have 4 visualizations comparing loss ratio across different categories. Organize them on the right side of the canvas. Select the 4 of them together and right-click to Distribute Height so that they are all equal sized. Select the tile visualization displaying Average LTV. Change the visualization type to a butterfly chart and remove all column selections for it. Under the Values section put Claim Amount and Insurance Paid. Under Category put Accident Type. And under Color put Insurance Paid. Move the visualization to take up the center of the canvas. To improve the readability of this visualization, right-click it and under Sort By find Insurance Paid and select High to Low. Right-click again on the Color tab choose Manage Assignments.... For Insurance Paid choose the preset from the dropdown menu with 3 color steps. Select the reverse button to make high values red instead of green Next select the tile showing Claim Amount. Remove Avg Claim Amount and Avg Insurance Paid. Replace them with Insurance Paid and Deductible. Right-click Deductible to change its Aggregate setting to Average. Select the tile displaying Loss ratio. Add Customer Out of Pocket, Insurance Paid, and Premium Amount under the Values section. Select the last tile, the one displaying Policy Count. Change the visualization type to a table. Remove all columns from the Rows section except for Policy Count. Select the Household Type, Premium Amount, Insurance Paid, Loss Ratio and Claim Count columns and add them under Rows. Move the Household Type column to the top of the Rows section. Now that this visualization is complete, duplicate it as you duplicated the bar charts earlier. Select one of the copies and change the visualization type to scatterplot. Remove all column selections under the Grammar panel. Put Avg Insurance Paid under Values (Y-Axis) and Avg Claim Amount under Values (X-Axis). Put Customer ID under Category and Good Driver Flag under Color. Select the map visualization. Change the selection under Color to Loss Ratio. Right-click it to change the color assignment to the same 3-step design as the butterfly chart.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 4 / Lab 1</span>
+            <h3>Create Visualizations</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-4-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-4-1">
+              <input id="done-4-1" type="checkbox" data-lab-id="4-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Create visualizations for loss-ratio analysis.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Segment bars, butterfly chart, table, scatterplot, and loss-ratio map.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Filter null category values when duplicated bar charts expose unlabeled bars.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Begin by right-clicking on the Business Overview canvas name and select Duplicate Canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-061.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-061.png" width="540" height="580" loading="lazy" alt="Begin by right-clicking on the Business Overview canvas name and select Duplicate Canvas.">
+        </a>
+        <figcaption><span>Visual reference</span>Begin by right-clicking on the Business Overview canvas name and select Duplicate Canvas.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>A canvas named Business Overview Copy will appear. Right-click its name to rename it to Loss Ratio.</p>
+              
+            </li>
+            
+            <li>
+              <p>Double-click the title text box and replace the Business Overview text with Loss Ratio Analysis.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-062.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-062.png" width="1300" height="466" loading="lazy" alt="Double-click the title text box and replace the Business Overview text with Loss Ratio Analysis.">
+        </a>
+        <figcaption><span>Visual reference</span>Double-click the title text box and replace the Business Overview text with Loss Ratio Analysis.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Delete the two line charts to create room.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the donut chart. Change the selection under Values to Loss Ratio. Remove the selection under Color and add Good Driver Flag from the Drivers folder to Category. Change the visualization type to a horizontal bar chart.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-063.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-063.png" width="446" height="550" loading="lazy" alt="Select the donut chart. Change the selection under Values to Loss Ratio. Remove the selection under Color and add Good D">
+        </a>
+        <figcaption><span>Visual reference</span>Select the donut chart. Change the selection under Values to Loss Ratio. Remove the selection under Color and add Good D</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now that this visualization is complete, right-click it and select Duplicate Visualization under the Edit tab. Repeat this until you have 4 bar charts. Place them on the right side of the canvas.</p>
+              
+            </li>
+            
+            <li>
+              <p>For the 3 copies, replace the Good Driver Flag selection under Category with one of Gender, Martial Status, and Employment Status. If an unlabeled extra bar appears, then drag the attribute into the filters section and select the boxes next to Exclude and Nulls.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-064.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-064.png" width="1334" height="1088" loading="lazy" alt="For the 3 copies, replace the Good Driver Flag selection under Category with one of Gender, Martial Status, and Employme">
+        </a>
+        <figcaption><span>Visual reference</span>For the 3 copies, replace the Good Driver Flag selection under Category with one of Gender, Martial Status, and Employme</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>You now have 4 visualizations comparing loss ratio across different categories. Organize them on the right side of the canvas. Select the 4 of them together and right-click to Distribute Height so that they are all equal sized.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-065.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-065.png" width="430" height="715" loading="lazy" alt="You now have 4 visualizations comparing loss ratio across different categories. Organize them on the right side of the c">
+        </a>
+        <figcaption><span>Visual reference</span>You now have 4 visualizations comparing loss ratio across different categories. Organize them on the right side of the c</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the tile visualization displaying Average LTV. Change the visualization type to a butterfly chart and remove all column selections for it. Under the Values section put Claim Amount and Insurance Paid.</p>
+              
+            </li>
+            
+            <li>
+              <p>Under Category put Accident Type. And under Color put Insurance Paid. Move the visualization to take up the center of the canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-066.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-066.png" width="1186" height="1274" loading="lazy" alt="Under Category put Accident Type. And under Color put Insurance Paid. Move the visualization to take up the center of th">
+        </a>
+        <figcaption><span>Visual reference</span>Under Category put Accident Type. And under Color put Insurance Paid. Move the visualization to take up the center of th</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>To improve the readability of this visualization, right-click it and under Sort By find Insurance Paid and select High to Low.</p>
+              
+            </li>
+            
+            <li>
+              <p>Right-click again on the Color tab choose Manage Assignments.... For Insurance Paid choose the preset from the dropdown menu with 3 color steps. Select the reverse button to make high values red instead of green</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-067.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-067.png" width="654" height="1222" loading="lazy" alt="Right-click again on the Color tab choose Manage Assignments.... For Insurance Paid choose the preset from the dropdown">
+        </a>
+        <figcaption><span>Visual reference</span>Right-click again on the Color tab choose Manage Assignments.... For Insurance Paid choose the preset from the dropdown</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Next select the tile showing Claim Amount. Remove Avg Claim Amount and Avg Insurance Paid. Replace them with Insurance Paid and Deductible. Right-click Deductible to change its Aggregate setting to Average.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the tile displaying Loss ratio. Add Customer Out of Pocket, Insurance Paid, and Premium Amount under the Values section.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the last tile, the one displaying Policy Count. Change the visualization type to a table. Remove all columns from the Rows section except for Policy Count. Select the Household Type, Premium Amount, Insurance Paid, Loss Ratio and Claim Count columns and add them under Rows. Move the Household Type column to the top of the Rows section.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-068.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-068.png" width="866" height="408" loading="lazy" alt="Select the last tile, the one displaying Policy Count. Change the visualization type to a table. Remove all columns from">
+        </a>
+        <figcaption><span>Visual reference</span>Select the last tile, the one displaying Policy Count. Change the visualization type to a table. Remove all columns from</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Now that this visualization is complete, duplicate it as you duplicated the bar charts earlier. Select one of the copies and change the visualization type to scatterplot.</p>
+              
+            </li>
+            
+            <li>
+              <p>Remove all column selections under the Grammar panel. Put Avg Insurance Paid under Values (Y-Axis) and Avg Claim Amount under Values (X-Axis). Put Customer ID under Category and Good Driver Flag under Color.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-069.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-069.png" width="1334" height="1266" loading="lazy" alt="Remove all column selections under the Grammar panel. Put Avg Insurance Paid under Values (Y-Axis) and Avg Claim Amount">
+        </a>
+        <figcaption><span>Visual reference</span>Remove all column selections under the Grammar panel. Put Avg Insurance Paid under Values (Y-Axis) and Avg Claim Amount</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the map visualization. Change the selection under Color to Loss Ratio. Right-click it to change the color assignment to the same 3-step design as the butterfly chart.</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-3-lab-3" class="pager-link">Previous: Lab 3</a><a href="#section-4-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-4-lab-2" data-section="4" data-search="Draft &quot;Loss Ratio&quot; Canvas Organize and style Canvas Arrange the visualizations on the canvas so that they will be easy for readers to digest. The below image shows a good layout. Look at the number formatting for each of your visualizations. Update the number format for visualizations under the Properties tab in the Values section as you see fit. Look for any difficult to read colors in your visualizations, update them as you see fit. Look at visualization titles that were automatically generated. Replace any that could be improved by navigating the visualizations Properties. Are there locations where visualization legends get in the way? Remove any legends Remove filter text.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 4 / Lab 2</span>
+            <h3>Organize and style Canvas</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-4-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-4-2">
+              <input id="done-4-2" type="checkbox" data-lab-id="4-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Organize and polish the Loss Ratio canvas.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>A readable dashboard for spotting unprofitable segments and patterns.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Review titles, legends, colors, and number formatting after arranging the canvas.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Arrange the visualizations on the canvas so that they will be easy for readers to digest. The below image shows a good layout.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-070.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-070.png" width="1429" height="820" loading="lazy" alt="Arrange the visualizations on the canvas so that they will be easy for readers to digest. The below image shows a good l">
+        </a>
+        <figcaption><span>Visual reference</span>Arrange the visualizations on the canvas so that they will be easy for readers to digest. The below image shows a good l</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Look at the number formatting for each of your visualizations. Update the number format for visualizations under the Properties tab in the Values section as you see fit.</p>
+              
+            </li>
+            
+            <li>
+              <p>Look for any difficult to read colors in your visualizations, update them as you see fit.</p>
+              
+            </li>
+            
+            <li>
+              <p>Look at visualization titles that were automatically generated. Replace any that could be improved by navigating the visualizations Properties.</p>
+              
+            </li>
+            
+            <li>
+              <p>Are there locations where visualization legends get in the way? Remove any legends</p>
+              
+            </li>
+            
+            <li>
+              <p>Remove filter text.</p>
+              
+            </li>
+            
+        </ol>
+        <div class="tip-box"><strong>If you finish early...</strong></div>
+        <div class="lab-pager"><a href="#section-4-lab-1" class="pager-link">Previous: Lab 1</a><a href="#section-5-lab-1" class="pager-link primary">Next: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-5">
+              <div class="section-header">
+                <span class="section-number">5</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Draft &quot;LTV&quot; Canvas</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>This final canvas will provide insights related to the lifetime value, or LTV, of your customers. This is an important metric that estimates the total value a customer will provide to you over the duration of their time as a customer. This allows the company to forecast out future revenue based on its current customer base.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Create the Customer LTV canvas for retention and prioritization.</strong></div>
+                <div><span>End State</span><strong>A dashboard that combines lifetime value, loss ratio, and customer filters.</strong></div>
+                <div><span>Scope</span><strong>2 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-5-lab-1">Lab 1</a><a href="#section-5-lab-2">Lab 2</a></div>
+              
+      <article class="lab-card" id="section-5-lab-1" data-section="5" data-search="Draft &quot;LTV&quot; Canvas Create Visualizations To begin creating this canvas right-click on the Loss Ratio canvas name and select Duplicate Canvas. Right-click the duplicated canvas name to rename it to Customer LTV Double-click the title text box. Replace Loss Ratio Analysis with Customer Lifetime Value Analysis. To create some room on the canvas, delete the 4 bar charts to the right. Select the butterfly chart. Remove all selections in the Grammar pane and change the visualization type to Filter Bar Find the Status, State and Household Type columns from the Policies folder and add them under Filter Controls. Under Properties in the Filter Controls section, change the Default Value for the Status column to First in List. Select the table visualization. Remove all selections under Rows. Select the Customer ID, Household Type, Claims Count, and Customer LTV columns. Put them under the Rows section. Move the table to the right side of the canvas. Select the scatterplot. Remove all columns selections in the Grammar panel. Under Values (Y-Axis) put Loss ratio, under Values (X-Axis) Put Customer LTV, under Category put Customer ID. Right-click the scatterplot and under Add Statistics choose Reference Line. Repeat this one more time and you will have reference lines for both the x and y axis showing average LTV and loss ratio. Select the map visualization. Change the visualization type to a horizontal bar chart. Remove all column selections under the Grammar panel. Put Average LTV under Values (X-Axis) and Good Driver Flag under Category (Y-Axis). Duplicate the visualization twice, replacing Good Driver Flag with Age Bin and Location Select the tile displaying Claim Amount. Remove all column selections in the Grammar panel. Select the Average LTV and Average Customer Lifespan columns and put them under Values. Under the Properties tab in the General section change the selection for Description to Custom. Write in Retention goal &gt; 48 months as the description. Right-click the tile. Under Conditional Formatting there should be a section for Avg Customer Lifespan. Here we can easily apply rules that we created earlier. Select Retention Goal to add this formatting to the tile. For the tile displaying loss ratio, remove all column selections except for Premium Amount. Right-click Premium Amount and change its Aggregate method to Average. Add Driver Count to the Values section.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 5 / Lab 1</span>
+            <h3>Create Visualizations</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-5-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-5-1">
+              <input id="done-5-1" type="checkbox" data-lab-id="5-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Create the Customer LTV canvas from the Loss Ratio canvas.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Filters, customer table, LTV scatterplot, segment bars, and summary tiles.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Use reference lines to separate customers by average LTV and loss ratio.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>To begin creating this canvas right-click on the Loss Ratio canvas name and select Duplicate Canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-071.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-071.png" width="520" height="560" loading="lazy" alt="To begin creating this canvas right-click on the Loss Ratio canvas name and select Duplicate Canvas.">
+        </a>
+        <figcaption><span>Visual reference</span>To begin creating this canvas right-click on the Loss Ratio canvas name and select Duplicate Canvas.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Right-click the duplicated canvas name to rename it to Customer LTV</p>
+              
+            </li>
+            
+            <li>
+              <p>Double-click the title text box. Replace Loss Ratio Analysis with Customer Lifetime Value Analysis.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-072.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-072.png" width="1032" height="274" loading="lazy" alt="Double-click the title text box. Replace Loss Ratio Analysis with Customer Lifetime Value Analysis.">
+        </a>
+        <figcaption><span>Visual reference</span>Double-click the title text box. Replace Loss Ratio Analysis with Customer Lifetime Value Analysis.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>To create some room on the canvas, delete the 4 bar charts to the right.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the butterfly chart. Remove all selections in the Grammar pane and change the visualization type to Filter Bar</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-073.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-073.png" width="646" height="1066" loading="lazy" alt="Select the butterfly chart. Remove all selections in the Grammar pane and change the visualization type to Filter Bar">
+        </a>
+        <figcaption><span>Visual reference</span>Select the butterfly chart. Remove all selections in the Grammar pane and change the visualization type to Filter Bar</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Find the Status, State and Household Type columns from the Policies folder and add them under Filter Controls. Under Properties in the Filter Controls section, change the Default Value for the Status column to First in List.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-074.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-074.png" width="466" height="730" loading="lazy" alt="Find the Status, State and Household Type columns from the Policies folder and add them under Filter Controls. Under Pro">
+        </a>
+        <figcaption><span>Visual reference</span>Find the Status, State and Household Type columns from the Policies folder and add them under Filter Controls. Under Pro</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the table visualization. Remove all selections under Rows. Select the Customer ID, Household Type, Claims Count, and Customer LTV columns. Put them under the Rows section. Move the table to the right side of the canvas.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-075.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-075.png" width="668" height="548" loading="lazy" alt="Select the table visualization. Remove all selections under Rows. Select the Customer ID, Household Type, Claims Count,">
+        </a>
+        <figcaption><span>Visual reference</span>Select the table visualization. Remove all selections under Rows. Select the Customer ID, Household Type, Claims Count,</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the scatterplot. Remove all columns selections in the Grammar panel. Under Values (Y-Axis) put Loss ratio, under Values (X-Axis) Put Customer LTV, under Category put Customer ID.</p>
+              
+            </li>
+            
+            <li>
+              <p>Right-click the scatterplot and under Add Statistics choose Reference Line. Repeat this one more time and you will have reference lines for both the x and y axis showing average LTV and loss ratio.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the map visualization. Change the visualization type to a horizontal bar chart. Remove all column selections under the Grammar panel.</p>
+              
+            </li>
+            
+            <li>
+              <p>Put Average LTV under Values (X-Axis) and Good Driver Flag under Category (Y-Axis).</p>
+              
+            </li>
+            
+            <li>
+              <p>Duplicate the visualization twice, replacing Good Driver Flag with Age Bin and Location</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the tile displaying Claim Amount. Remove all column selections in the Grammar panel. Select the Average LTV and Average Customer Lifespan columns and put them under Values.</p>
+              
+            </li>
+            
+            <li>
+              <p>Under the Properties tab in the General section change the selection for Description to Custom. Write in Retention goal &gt; 48 months as the description.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-076.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-076.png" width="460" height="950" loading="lazy" alt="Under the Properties tab in the General section change the selection for Description to Custom. Write in Retention goal">
+        </a>
+        <figcaption><span>Visual reference</span>Under the Properties tab in the General section change the selection for Description to Custom. Write in Retention goal</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Right-click the tile. Under Conditional Formatting there should be a section for Avg Customer Lifespan. Here we can easily apply rules that we created earlier. Select Retention Goal to add this formatting to the tile.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-077.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-077.png" width="1178" height="384" loading="lazy" alt="Right-click the tile. Under Conditional Formatting there should be a section for Avg Customer Lifespan. Here we can easi">
+        </a>
+        <figcaption><span>Visual reference</span>Right-click the tile. Under Conditional Formatting there should be a section for Avg Customer Lifespan. Here we can easi</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>For the tile displaying loss ratio, remove all column selections except for Premium Amount. Right-click Premium Amount and change its Aggregate method to Average. Add Driver Count to the Values section.</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-4-lab-2" class="pager-link">Previous: Lab 2</a><a href="#section-5-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-5-lab-2" data-section="5" data-search="Draft &quot;LTV&quot; Canvas Organize and style Canvas Arrange the visualizations so that they are easy to read, use the below image as an example. Make any other changes you see fit to improve legibility. You could change visualization titles, filter out null values, or even change the size of points in the scatterplot to improve readability.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 5 / Lab 2</span>
+            <h3>Organize and style Canvas</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-5-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-5-2">
+              <input id="done-5-2" type="checkbox" data-lab-id="5-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Polish the Customer LTV canvas for decision-making.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>A dashboard that helps prioritize customer outreach.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Resize dense visuals and filter noisy values if readability drops.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Arrange the visualizations so that they are easy to read, use the below image as an example.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-078.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-078.png" width="2872" height="1562" loading="lazy" alt="Arrange the visualizations so that they are easy to read, use the below image as an example.">
+        </a>
+        <figcaption><span>Visual reference</span>Arrange the visualizations so that they are easy to read, use the below image as an example.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Make any other changes you see fit to improve legibility. You could change visualization titles, filter out null values, or even change the size of points in the scatterplot to improve readability.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-079.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-079.png" width="454" height="962" loading="lazy" alt="Make any other changes you see fit to improve legibility. You could change visualization titles, filter out null values,">
+        </a>
+        <figcaption><span>Visual reference</span>Make any other changes you see fit to improve legibility. You could change visualization titles, filter out null values,</figcaption>
+      </figure>
+    
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-5-lab-1" class="pager-link">Previous: Lab 1</a><a href="#section-6-lab-1" class="pager-link primary">Next: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-6">
+              <div class="section-header">
+                <span class="section-number">6</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Bring in premium increase dataset</h2>
+                </div>
+              </div>
+              <div class="section-intro"><p>In this section you will bring in an additional dataset that lists customers who will see a premium increase at their next bill. You can use our canvases to identify which of these customers are high value and target them for outreach to avert potential churn. You will use data blending to analyze this new data along with your current data.</p></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Blend the premium-increase file into the workbook.</strong></div>
+                <div><span>End State</span><strong>A focused analysis of high-value customers at risk after premium changes.</strong></div>
+                <div><span>Scope</span><strong>2 labs</strong></div>
+              </div>
+            
+              
+              
+              <div class="lab-toc"><span>Labs</span><a href="#section-6-lab-1">Lab 1</a><a href="#section-6-lab-2">Lab 2</a></div>
+              
+      <article class="lab-card" id="section-6-lab-1" data-section="6" data-search="Bring in premium increase dataset Upload Premium Increase file Begin by selecting the Data panel at the top middle of the page. This tab is where you can view and augment the datasets being used in a workbook. Select the Add Dataset button. In the popup window select Create Dataset. This will open a new browser window prompting you to create a dataset as you did in section 1. Choose the option to browse for a file and find the Customer Premium Increases 2025 dataset. Select OK. Ensure that the Customer ID column is set as an attribute. If there is an orange measure icon next to the column name, select the icon to change it to an attribute. Select the save icon and call the dataset Customer Premium Increases 2025. Click back to your original browser tab. You will see the newly created dataset appear. Select it and choose Add to Workbook. You should see the new dataset displayed as well as a join between it and the Car Insurance dataset. Select this join to view it. (If no join was automatically created, hover over the area between the two datasets and select it to create a join). The join will be on the Customer ID columns of each dataset. If this is not the case, add a join on that column by hovering over the space between the two datasets. Return to the Visualize tab. And navigate to the Business Overview canvas.">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 6 / Lab 1</span>
+            <h3>Upload Premium Increase file</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-6-lab-1">Copy Link</button>
+            <label class="complete-toggle" for="done-6-1">
+              <input id="done-6-1" type="checkbox" data-lab-id="6-1">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Add the premium increase dataset to the workbook.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>Customer Premium Increases 2025 blended into the current workbook.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Verify the join uses Customer ID before returning to Visualize.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>Begin by selecting the Data panel at the top middle of the page.</p>
+              
+            </li>
+            
+            <li>
+              <p>This tab is where you can view and augment the datasets being used in a workbook. Select the Add Dataset button.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-080.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-080.png" width="1428" height="242" loading="lazy" alt="This tab is where you can view and augment the datasets being used in a workbook. Select the Add Dataset button.">
+        </a>
+        <figcaption><span>Visual reference</span>This tab is where you can view and augment the datasets being used in a workbook. Select the Add Dataset button.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>In the popup window select Create Dataset.</p>
+              
+            </li>
+            
+            <li>
+              <p>This will open a new browser window prompting you to create a dataset as you did in section 1. Choose the option to browse for a file and find the Customer Premium Increases 2025 dataset. Select OK.</p>
+              
+            </li>
+            
+            <li>
+              <p>Ensure that the Customer ID column is set as an attribute. If there is an orange measure icon next to the column name, select the icon to change it to an attribute.</p>
+              
+            </li>
+            
+            <li>
+              <p>Select the save icon and call the dataset Customer Premium Increases 2025.</p>
+              
+            </li>
+            
+            <li>
+              <p>Click back to your original browser tab. You will see the newly created dataset appear. Select it and choose Add to Workbook.</p>
+              
+            </li>
+            
+            <li>
+              <p>You should see the new dataset displayed as well as a join between it and the Car Insurance dataset. Select this join to view it. (If no join was automatically created, hover over the area between the two datasets and select it to create a join).</p>
+              
+            </li>
+            
+            <li>
+              <p>The join will be on the Customer ID columns of each dataset. If this is not the case, add a join on that column by hovering over the space between the two datasets.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-081.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-081.png" width="800" height="218" loading="lazy" alt="The join will be on the Customer ID columns of each dataset. If this is not the case, add a join on that column by hover">
+        </a>
+        <figcaption><span>Visual reference</span>The join will be on the Customer ID columns of each dataset. If this is not the case, add a join on that column by hover</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Return to the Visualize tab. And navigate to the Business Overview canvas.</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-5-lab-2" class="pager-link">Previous: Lab 2</a><a href="#section-6-lab-2" class="pager-link primary">Next: Lab 2</a></div>
+      </article>
+    
+      <article class="lab-card" id="section-6-lab-2" data-section="6" data-search="Bring in premium increase dataset Use Premium Increase file to Identify High-Value Customers at risk of churn See that the Customer Premium Increases 2025 dataset is now available under the Data tab for your use. Create a canvas filter by selecting the plus icon. Select the Customer ID column from the Customer Insurance Premium Increases 2025 dataset. Select the Add button to add all values to the filter selection. Additionally select the pin icon next to the filter. This will make the filter apply to all canvases in the workbook. From the Business Overview canvas look at how values have updated. How do these customers compare to the general customer base. Do the same for the Loss Ratio canvas. Explore how these customers differ from the general customer base. Navigate to the Customer LTV canvas. This canvas is especially useful as you can use the LTV of these at-risk customers to prioritize which ones to reach out to first to avoid churn. Look at the scatterplot of Loss Ratio and LTV by customer. Notice the customers that have high LTV and low loss ratio. These customers should be prioritized for actions that could prevent churn. Use the dashboards to further analyze these customers and which should be prioritized for action. You can filter the data further by the Reason attribute of the Customer Insurance Premium Increases 2025 dataset, or remove all filters and filter by those customers whose Renewal Status is value at risk">
+        <div class="lab-card-header">
+          <div>
+            <span class="step-label">Section 6 / Lab 2</span>
+            <h3>Use Premium Increase file to Identify High-Value Customers at risk of churn</h3>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="secondary-button copy-link" data-copy-target="#section-6-lab-2">Copy Link</button>
+            <label class="complete-toggle" for="done-6-2">
+              <input id="done-6-2" type="checkbox" data-lab-id="6-2">
+              <span>Done</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="lab-brief">
+          <div class="brief-item"><span>Goal</span><p>Identify high-value customers at risk of churn.</p></div>
+          <div class="brief-item"><span>Finish With</span><p>All canvases filtered to premium-increase customers for focused analysis.</p></div>
+          <div class="brief-item"><span>Watch For</span><p>Prioritize customers with high LTV and low loss ratio for retention action.</p></div>
+        </div>
+        
+        
+        
+        
+        <ol class="step-list">
+          
+            <li>
+              <p>See that the Customer Premium Increases 2025 dataset is now available under the Data tab for your use. Create a canvas filter by selecting the plus icon.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-082.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-082.png" width="788" height="250" loading="lazy" alt="See that the Customer Premium Increases 2025 dataset is now available under the Data tab for your use. Create a canvas f">
+        </a>
+        <figcaption><span>Visual reference</span>See that the Customer Premium Increases 2025 dataset is now available under the Data tab for your use. Create a canvas f</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the Customer ID column from the Customer Insurance Premium Increases 2025 dataset.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-083.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-083.png" width="572" height="756" loading="lazy" alt="Select the Customer ID column from the Customer Insurance Premium Increases 2025 dataset.">
+        </a>
+        <figcaption><span>Visual reference</span>Select the Customer ID column from the Customer Insurance Premium Increases 2025 dataset.</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>Select the Add button to add all values to the filter selection. Additionally select the pin icon next to the filter. This will make the filter apply to all canvases in the workbook.</p>
+              
+      <figure class="screenshot">
+        <a href="From_Data_to_Decisions_Guide_files/screenshot-084.png" target="_blank" rel="noopener">
+          <img src="From_Data_to_Decisions_Guide_files/screenshot-084.png" width="904" height="888" loading="lazy" alt="Select the Add button to add all values to the filter selection. Additionally select the pin icon next to the filter. Th">
+        </a>
+        <figcaption><span>Visual reference</span>Select the Add button to add all values to the filter selection. Additionally select the pin icon next to the filter. Th</figcaption>
+      </figure>
+    
+            </li>
+            
+            <li>
+              <p>From the Business Overview canvas look at how values have updated. How do these customers compare to the general customer base.</p>
+              
+            </li>
+            
+            <li>
+              <p>Do the same for the Loss Ratio canvas. Explore how these customers differ from the general customer base.</p>
+              
+            </li>
+            
+            <li>
+              <p>Navigate to the Customer LTV canvas. This canvas is especially useful as you can use the LTV of these at-risk customers to prioritize which ones to reach out to first to avoid churn.</p>
+              
+            </li>
+            
+            <li>
+              <p>Look at the scatterplot of Loss Ratio and LTV by customer. Notice the customers that have high LTV and low loss ratio. These customers should be prioritized for actions that could prevent churn.</p>
+              
+            </li>
+            
+            <li>
+              <p>Use the dashboards to further analyze these customers and which should be prioritized for action. You can filter the data further by the Reason attribute of the Customer Insurance Premium Increases 2025 dataset, or remove all filters and filter by those customers whose Renewal Status is value at risk</p>
+              
+            </li>
+            
+        </ol>
+        
+        <div class="lab-pager"><a href="#section-6-lab-1" class="pager-link">Previous: Lab 1</a></div>
+      </article>
+    
+              
+            </section>
+            
+
+            <section class="lab-section" id="section-7">
+              <div class="section-header">
+                <span class="section-number">7</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Recap Canvases and data visualization best practices employed in them</h2>
+                </div>
+              </div>
+              <div class="section-intro"></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Review dashboard best practices and how they were applied.</strong></div>
+                <div><span>End State</span><strong>A quality checklist for concise, decision-oriented dashboard design.</strong></div>
+                <div><span>Scope</span><strong>Reference block</strong></div>
+              </div>
+            
+              
+              
+              
+              
+              
+        <div class="reference-grid">
+          <article class="reference-card"><h3>Dashboard role</h3><p>A dashboard should be a concise visual display of the most important information needed to solve a problem or support a decision.</p></article>
+          <article class="reference-card"><h3>Build criteria</h3><p>Start with the audience, the decision being supported, the message to communicate, and the alerts or monitoring mechanisms that matter.</p></article>
+          <article class="reference-card"><h3>Design checks</h3><p>Keep only necessary content, use efficient visualizations, group related metrics, apply filters intentionally, and reserve color for meaning.</p></article>
+          <article class="reference-card"><h3>Performance</h3><p>Test the dashboard, gather feedback, remove unnecessary visuals or data, and iterate before treating the workbook as complete.</p></article>
+        </div>
+        
+            </section>
+            
+
+            <section class="lab-section" id="section-8">
+              <div class="section-header">
+                <span class="section-number">8</span>
+                <div>
+                  <p class="eyebrow">Workshop Section</p>
+                  <h2>Summary, Q&amp;A, Call to action</h2>
+                </div>
+              </div>
+              <div class="section-intro"></div>
+              
+              <div class="section-outcome">
+                <div><span>Focus</span><strong>Close the workshop with Q&amp;A and company-specific challenges.</strong></div>
+                <div><span>End State</span><strong>A practical handoff for applying the same OAC workflow to participant data.</strong></div>
+                <div><span>Scope</span><strong>Reference block</strong></div>
+              </div>
+            
+              
+              
+              
+              
+              
+        <div class="reference-grid">
+          <article class="reference-card"><h3>Workshop summary</h3><p>Review the three finished canvases: Business Overview, Loss Ratio, and Customer LTV. Confirm that each dashboard supports a specific decision and uses alerts or filters where useful.</p></article>
+          <article class="reference-card"><h3>Q&amp;A</h3><p>Use this block to capture attendee questions about workbook design, AI Assistant behavior, calculations, blending, or performance.</p></article>
+          <article class="reference-card"><h3>Call to action</h3><p>Bring company-specific data or dashboard challenges into the Ask Us Anything portion and discuss possible OAC solutions with the workshop team.</p></article>
+        </div>
+        
+            </section>
+            
+      </div>
+    </main>
+  </div>
+  <button class="back-to-top" id="backToTop" title="Back to top">^</button>
+  <script>
+    const progressBar = document.getElementById('progressBar');
+    const backToTop = document.getElementById('backToTop');
+    const themeToggle = document.getElementById('themeToggle');
+    const visualToggle = document.getElementById('visualToggle');
+    const navSearch = document.getElementById('navSearch');
+    const searchStatus = document.getElementById('searchStatus');
+    const progressCount = document.getElementById('progressCount');
+    const labChecks = Array.from(document.querySelectorAll('[data-lab-id]'));
+    const navLinks = Array.from(document.querySelectorAll('.sidebar-nav a[href^="#"]'));
+    const storagePrefix = 'from-data-to-decisions-guide:';
+
+    function updateScrollProgress() {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = height > 0 ? `${(scrollTop / height) * 100}%` : '0%';
+      backToTop.classList.toggle('visible', scrollTop > 500);
+    }
+
+    function updateLabProgress() {
+      const done = labChecks.filter(check => check.checked).length;
+      progressCount.textContent = `${done}/${labChecks.length}`;
+    }
+
+    function syncLabLink(check) {
+      const link = document.querySelector(`.lab-link[data-lab-nav="${check.dataset.labId}"]`);
+      if (link) link.classList.toggle('complete', check.checked);
+    }
+
+    labChecks.forEach(check => {
+      const key = storagePrefix + check.dataset.labId;
+      check.checked = localStorage.getItem(key) === 'done';
+      syncLabLink(check);
+      check.addEventListener('change', () => {
+        if (check.checked) localStorage.setItem(key, 'done');
+        else localStorage.removeItem(key);
+        syncLabLink(check);
+        updateLabProgress();
+      });
+    });
+    updateLabProgress();
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem(storagePrefix + 'theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem(storagePrefix + 'theme') === 'dark') {
+      document.body.classList.add('dark');
+    }
+
+    function updateVisualToggle() {
+      const hidden = document.body.classList.contains('hide-visuals');
+      visualToggle.textContent = hidden ? 'Show Visuals' : 'Hide Visuals';
+      visualToggle.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+    }
+
+    if (localStorage.getItem(storagePrefix + 'visuals') === 'hidden') {
+      document.body.classList.add('hide-visuals');
+    }
+    updateVisualToggle();
+
+    visualToggle.addEventListener('click', () => {
+      document.body.classList.toggle('hide-visuals');
+      localStorage.setItem(storagePrefix + 'visuals', document.body.classList.contains('hide-visuals') ? 'hidden' : 'shown');
+      updateVisualToggle();
+    });
+
+    function applyNavSearch() {
+      if (!navSearch) return;
+        const query = navSearch.value.trim().toLowerCase();
+        let matches = 0;
+        navLinks.forEach(link => {
+          const targetId = (link.getAttribute('href') || '').slice(1);
+          const target = document.getElementById(targetId);
+          const searchable = `${link.textContent} ${target?.dataset?.search || target?.textContent || ''}`.toLowerCase();
+          const show = !query || searchable.includes(query);
+          link.style.display = show ? '' : 'none';
+          if (query && show) matches += 1;
+        });
+        if (searchStatus) searchStatus.textContent = query ? `${matches} matches` : '';
+    }
+
+    if (navSearch) {
+      navSearch.value = '';
+      applyNavSearch();
+      navSearch.addEventListener('input', applyNavSearch);
+    }
+
+    const observed = Array.from(document.querySelectorAll('section[id], article.lab-card[id]'));
+    function setActiveNav(hash) {
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
+    }
+
+    function setActiveFromHash() {
+      if (location.hash && document.getElementById(location.hash.slice(1))) {
+        setActiveNav(location.hash);
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (location.hash) {
+        const hashTarget = document.getElementById(location.hash.slice(1));
+        if (hashTarget) {
+          const rect = hashTarget.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.55 && rect.bottom > 80) {
+            setActiveNav(location.hash);
+            return;
+          }
+        }
+      }
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const id = '#' + visible.target.id;
+      setActiveNav(id);
+    }, { rootMargin: '-10% 0px -70% 0px', threshold: [0.1, 0.3, 0.6] });
+    observed.forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', updateScrollProgress, { passive:true });
+    window.addEventListener('hashchange', () => setTimeout(setActiveFromHash, 80));
+    backToTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+    document.querySelectorAll('.copy-link').forEach(button => {
+      button.addEventListener('click', async () => {
+        const target = button.dataset.copyTarget || '';
+        const url = `${location.href.split('#')[0]}${target}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy Link'; }, 1400);
+        } catch (error) {
+          location.hash = target;
+        }
+      });
+    });
+    setTimeout(setActiveFromHash, 250);
+    updateScrollProgress();
+  </script>
+</body>
+</html>
